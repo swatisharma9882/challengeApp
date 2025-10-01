@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import 'package:get/get.dart';
+import 'package:sworn_app/app/modules/profile_screen/views/widgets/profile_badges_widget.dart';
+import 'package:sworn_app/app/modules/profile_screen/views/widgets/profile_history_widget.dart';
+import 'package:sworn_app/app/modules/profile_screen/views/widgets/profile_overview_widget.dart';
+import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/generated/l10n.dart';
+import 'package:sworn_app/presentation/widgets/custom_header.dart';
+import 'package:sworn_app/presentation/widgets/custom_tab_view.dart';
+import 'package:sworn_app/presentation/widgets/size_config.dart';
+
+import '../controllers/profile_screen_controller.dart';
+import 'widgets/profile_header.dart';
+
+class ProfileScreenView extends GetView<ProfileScreenController> {
+  const ProfileScreenView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(20)),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              CustomHeader(title: S.of(context).profile),
+              SizedBox(height: SizeConfig.getHeight(10)),
+              ProfileHeader(
+                name: "Alex Chan",
+                rankAndPoints: "Rank #23 • 2450 points",
+                profileImage: null,
+                actions: [
+                  SvgPicture.asset(
+                    AppImages.walletIcon,
+                    height: SizeConfig.getHeight(22),
+                    width: SizeConfig.getWidth(22),
+                  ),
+                  SizedBox(width: SizeConfig.getWidth(20)),
+                  SvgPicture.asset(
+                    AppImages.settingIcon,
+                    height: SizeConfig.getHeight(24),
+                    width: SizeConfig.getWidth(24),
+                  ),
+                ],
+              ),
+              SizedBox(height: SizeConfig.getHeight(30)),
+              Obx(
+                () => CustomTabs(
+                  tabs: [S.of(context).overview, S.of(context).badges, S.of(context).history],
+                  selectedIndex: controller.selectedTab.value,
+                  onChanged: (index) {
+                    controller.selectedTab.value = index;
+                  },
+                ),
+              ),
+
+              SizedBox(height: SizeConfig.getHeight(20)),
+              Obx(() {
+                switch (controller.selectedTab.value) {
+                  case 0:
+                    return ProfileOverviewWidget();
+                  case 1:
+                    return ProfileBadgesWidget();
+                  case 2:
+                    return ProfileHistoryWidget();
+                  default:
+                    return SizedBox.shrink();
+                }
+              }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
