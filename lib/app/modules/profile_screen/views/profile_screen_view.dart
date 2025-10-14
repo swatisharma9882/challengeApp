@@ -38,10 +38,15 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                     width: SizeConfig.getWidth(22),
                   ),
                   SizedBox(width: SizeConfig.getWidth(20)),
-                  SvgPicture.asset(
-                    AppImages.settingIcon,
-                    height: SizeConfig.getHeight(24),
-                    width: SizeConfig.getWidth(24),
+                  GestureDetector(
+                    onTap: (){
+                      controller.logout();
+                    },
+                    child: SvgPicture.asset(
+                      AppImages.settingIcon,
+                      height: SizeConfig.getHeight(24),
+                      width: SizeConfig.getWidth(24),
+                    ),
                   ),
                 ],
               ),

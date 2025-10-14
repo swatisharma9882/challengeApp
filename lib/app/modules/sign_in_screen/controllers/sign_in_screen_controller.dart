@@ -69,16 +69,6 @@ class SignInScreenController extends GetxController with ValidationMixin,ForgetP
     super.onClose();
   }
 
-  void signIn() {
-    if (logInFormKey.currentState?.validate() ?? false) {
-      final email = emailController.text.trim();
-      final password = passwordController.text.trim();
-
-
-      Get.toNamed(Routes.BOTTOM_NAV_BAR_SCREEN);
-      // debugPrint('Signing in with $email / $password');
-    }
-  }
   void clearTextFormFields(){
     forgetClearFields();
 

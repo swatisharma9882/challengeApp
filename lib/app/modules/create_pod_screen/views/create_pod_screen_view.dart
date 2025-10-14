@@ -1,0 +1,93 @@
+import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:sworn_app/generated/l10n.dart';
+import 'package:sworn_app/core/themes/colors.dart';
+import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/presentation/widgets/size_config.dart';
+import 'package:sworn_app/presentation/widgets/common_layout.dart';
+import 'package:sworn_app/presentation/widgets/gradient_button.dart';
+import 'package:sworn_app/presentation/widgets/custom_text_field.dart';
+import 'package:sworn_app/app/modules/create_pod_screen/views/create_pod_step_2_screen.dart';
+import 'package:sworn_app/app/modules/create_pod_screen/views/widgets/categories_grid_view_widget.dart';
+
+import '../controllers/create_pod_screen_controller.dart';
+
+class CreatePodStepOneScreenView extends GetView<CreatePodScreenController> {
+  const CreatePodStepOneScreenView({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return CommonLayout(
+      headerTitle: S.of(context).createChallengePot,
+      boldWords: [S.of(context).create],
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(30)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(50)),
+              child: Text(
+                S.of(context).step1Of3,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(color: AppColors.white, fontWeight: FontWeight.w300),
+              ),
+            ),
+            SizedBox(height: SizeConfig.getHeight(20)),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(10), vertical: SizeConfig.getHeight(20)),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                image: DecorationImage(image: AssetImage(AppImages.bottomContainer), fit: BoxFit.cover),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(S.of(context).challengeDetails, style: Theme.of(context).textTheme.labelLarge),
+                  SizedBox(height: SizeConfig.getHeight(20)),
+                  CustomTextField(
+                    label: S.of(context).challengeTitle,
+                    hintText: S.of(context).challengeTitle,
+                    controller: controller.challengeTitleController,
+                    focusNode: controller.challengeTitleFocusNode,
+                    nextFocusNode: controller.descriptionFocusNode,
+                    // validator: controller.validateFullName,
+                    filled: true,
+                    fillColor: Color.fromRGBO(25, 25, 25, 0.6),
+                    borderColor: AppColors.otpBorderColor,
+                    focusedBorderColor: AppColors.otpBorderColor,
+                  ),
+
+                  SizedBox(height: SizeConfig.getHeight(15)),
+                  CustomTextField(
+                    label: S.of(context).description,
+                    hintText: S.of(context).description,
+                    controller: controller.descriptionController,
+                    focusNode: controller.descriptionFocusNode,
+                    filled: true,
+                    fillColor: Color.fromRGBO(25, 25, 25, 0.6),
+                    borderColor: AppColors.otpBorderColor,
+                    focusedBorderColor: AppColors.otpBorderColor,
+                  ),
+
+                  SizedBox(height: SizeConfig.getHeight(15)),
+                  CategoriesGridViewWidget(),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+              child: GradientButton(
+                height: 40,
+                text: 'Set Challenge Parameters',
+                onPressed: () {
+                  Get.to(CreatePodStepTwoScreenView());
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

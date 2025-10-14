@@ -29,6 +29,10 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     if (result is ApiSuccess<SignupResponse>) {
+      await AppStorage().saveToken(result.data.data?.accessToken ?? '');
+    await  AppStorage().saveUserEmail(result.data.data?.email ?? '');
+      await AppStorage().saveIsQuestionCompleted(result.data.data?.isQuestionsCompleted ?? false);
+      await AppStorage().saveIsUserLoggedIn(result.data.data?.isEmailVerified ?? false);
 
     }
 
@@ -77,7 +81,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
     if (result is ApiSuccess<AddAnswerResponse>) {
       await AppStorage().saveIsQuestionCompleted(result.data.data?.isQuestionsCompleted ?? false);
-      await AppStorage().saveIsUserLoggedIn(result.data.data?.isOtpVerified ?? false);
+      await AppStorage().saveIsUserLoggedIn(result.data.data?.isEmailVerified ?? false);
       print('Result ${result.data}');
     }
 
@@ -126,10 +130,24 @@ class AuthRepositoryImpl implements AuthRepository {
     if (result is ApiSuccess<SignInResponse>) {
       AppStorage().saveUserEmail(result.data.data?.email ?? '');
       AppStorage().saveIsQuestionCompleted(result.data.data?.isQuestionsCompleted ?? false);
-      AppStorage().saveIsUserLoggedIn(result.data.data?.isOtpVerified ?? false);
+      AppStorage().saveIsUserLoggedIn(result.data.data?.isEmailVerified ?? false);
       AppStorage().saveToken(result.data.data?.accessToken ?? '');
       AppStorage().saveUserName(result.data.data?.name ?? '');
       AppStorage().saveUserId(result.data.data?.id ?? '');
+    }
+
+    return result;
+  }
+
+  @override
+  Future<ApiResult<SuccessResponseModel>> logout() async{
+    final result = await client.post<SuccessResponseModel>(
+      ApiConstants.logout,
+      fromJson: (json) => SuccessResponseModel.fromJson(json),
+    );
+
+    if (result is ApiSuccess<SuccessResponseModel>) {
+      AppStorage().clearAll();
     }
 
     return result;

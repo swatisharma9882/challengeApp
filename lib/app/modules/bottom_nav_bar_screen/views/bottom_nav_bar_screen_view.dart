@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
-import 'package:sworn_app/data/datasources/shared_preferences.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/gradient_text.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';

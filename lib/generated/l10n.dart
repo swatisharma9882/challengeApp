@@ -358,6 +358,496 @@ class S {
       args: [],
     );
   }
+
+  /// `Daily Check-in`
+  String get dailyCheckin {
+    return Intl.message(
+      'Daily Check-in',
+      name: 'dailyCheckin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check-in`
+  String get checkin {
+    return Intl.message('Check-in', name: 'checkin', desc: '', args: []);
+  }
+
+  /// `Select Goal to Update`
+  String get selectGoalToUpdate {
+    return Intl.message(
+      'Select Goal to Update',
+      name: 'selectGoalToUpdate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No Phone Hour Challenge`
+  String get noPhoneHourChallenge {
+    return Intl.message(
+      'No Phone Hour Challenge',
+      name: 'noPhoneHourChallenge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Track your progress and maintain your streak.`
+  String get trackYourProgressAndMaintainYourStreak {
+    return Intl.message(
+      'Track your progress and maintain your streak.',
+      name: 'trackYourProgressAndMaintainYourStreak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Take a Photo`
+  String get takeAPhoto {
+    return Intl.message('Take a Photo', name: 'takeAPhoto', desc: '', args: []);
+  }
+
+  /// `Capture proof of your progress`
+  String get captureProofOfYourProgress {
+    return Intl.message(
+      'Capture proof of your progress',
+      name: 'captureProofOfYourProgress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Camera`
+  String get openCamera {
+    return Intl.message('Open Camera', name: 'openCamera', desc: '', args: []);
+  }
+
+  /// `"The only impossible journey is the one you never begin." - Tony Robbins`
+  String get theOnlyImpossibleJourneyIsTheOneYouNeverBegin {
+    return Intl.message(
+      '"The only impossible journey is the one you never begin." - Tony Robbins',
+      name: 'theOnlyImpossibleJourneyIsTheOneYouNeverBegin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complete Check-In`
+  String get completeCheckin {
+    return Intl.message(
+      'Complete Check-In',
+      name: 'completeCheckin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Grace Period: {hours} hours remaining`
+  String gracePeriodRemaining(Object hours) {
+    return Intl.message(
+      'Grace Period: $hours hours remaining',
+      name: 'gracePeriodRemaining',
+      desc: '',
+      args: [hours],
+    );
+  }
+
+  /// `Good Morning,\n`
+  String get goodMorningn {
+    return Intl.message(
+      'Good Morning,\n',
+      name: 'goodMorningn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Day`
+  String get day {
+    return Intl.message('Day', name: 'day', desc: '', args: []);
+  }
+
+  /// `Ready to crush your goals today?`
+  String get readyToCrushYourGoalsToday {
+    return Intl.message(
+      'Ready to crush your goals today?',
+      name: 'readyToCrushYourGoalsToday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lao Tzu`
+  String get laoTzu {
+    return Intl.message('Lao Tzu', name: 'laoTzu', desc: '', args: []);
+  }
+
+  /// `“The journey of a thousand miles begins\nwith a single step.”`
+  String get theJourneyOfAThousandMilesBeginsnwithASingleStep {
+    return Intl.message(
+      '“The journey of a thousand miles begins\nwith a single step.”',
+      name: 'theJourneyOfAThousandMilesBeginsnwithASingleStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `RECOMMENDED`
+  String get recommended {
+    return Intl.message('RECOMMENDED', name: 'recommended', desc: '', args: []);
+  }
+
+  /// `/ month`
+  String get month {
+    return Intl.message('/ month', name: 'month', desc: '', args: []);
+  }
+
+  /// `*Start your 15-day Free Trial today!`
+  String get startYour15dayFreeTrialToday {
+    return Intl.message(
+      '*Start your 15-day Free Trial today!',
+      name: 'startYour15dayFreeTrialToday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sworn Plus\n(Premium Power)`
+  String get swornPlusnpremiumPower {
+    return Intl.message(
+      'Sworn Plus\n(Premium Power)',
+      name: 'swornPlusnpremiumPower',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accountability Upgrades`
+  String get accountabilityUpgrades {
+    return Intl.message(
+      'Accountability Upgrades',
+      name: 'accountabilityUpgrades',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlimited Goals (no cap)`
+  String get unlimitedGoalsNoCap {
+    return Intl.message(
+      'Unlimited Goals (no cap)',
+      name: 'unlimitedGoalsNoCap',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlimited Challenges (join or create without restriction)`
+  String get unlimitedChallengesJoinOrCreateWithoutRestriction {
+    return Intl.message(
+      'Unlimited Challenges (join or create without restriction)',
+      name: 'unlimitedChallengesJoinOrCreateWithoutRestriction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlimited Groups (create & join as many as you want)`
+  String get unlimitedGroupsCreateJoinAsManyAsYouWant {
+    return Intl.message(
+      'Unlimited Groups (create & join as many as you want)',
+      name: 'unlimitedGroupsCreateJoinAsManyAsYouWant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verification Badge`
+  String get verificationBadge {
+    return Intl.message(
+      'Verification Badge',
+      name: 'verificationBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Premium/Invite-Only Groups`
+  String get premiuminviteonlyGroups {
+    return Intl.message(
+      'Premium/Invite-Only Groups',
+      name: 'premiuminviteonlyGroups',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Basic`
+  String get basic {
+    return Intl.message('Basic', name: 'basic', desc: '', args: []);
+  }
+
+  /// `Free`
+  String get free {
+    return Intl.message('Free', name: 'free', desc: '', args: []);
+  }
+
+  /// `Join up to 5 Groups (public or private)`
+  String get joinUpTo5GroupsPublicOrPrivate {
+    return Intl.message(
+      'Join up to 5 Groups (public or private)',
+      name: 'joinUpTo5GroupsPublicOrPrivate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join up to 5 Challenges`
+  String get joinUpTo5Challenges {
+    return Intl.message(
+      'Join up to 5 Challenges',
+      name: 'joinUpTo5Challenges',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Community Feed Access (post, like, comment, cheer others)`
+  String get communityFeedAccessPostLikeCommentCheerOthers {
+    return Intl.message(
+      'Community Feed Access (post, like, comment, cheer others)',
+      name: 'communityFeedAccessPostLikeCommentCheerOthers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Basic Streak Tracking (30-day history, simple reminders)`
+  String get basicStreakTracking30dayHistorySimpleReminders {
+    return Intl.message(
+      'Basic Streak Tracking (30-day history, simple reminders)',
+      name: 'basicStreakTracking30dayHistorySimpleReminders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `12 Grace period / (streak saver)`
+  String get GracePeriodStreakSaver {
+    return Intl.message(
+      '12 Grace period / (streak saver)',
+      name: 'GracePeriodStreakSaver',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unlock More with Sworn Plus`
+  String get unlockMoreWithSwornPlus {
+    return Intl.message(
+      'Unlock More with Sworn Plus',
+      name: 'unlockMoreWithSwornPlus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Community Updates`
+  String get communityUpdates {
+    return Intl.message(
+      'Community Updates',
+      name: 'communityUpdates',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View all`
+  String get viewAll {
+    return Intl.message('View all', name: 'viewAll', desc: '', args: []);
+  }
+
+  /// `Top Streakers This Week`
+  String get topStreakersThisWeek {
+    return Intl.message(
+      'Top Streakers This Week',
+      name: 'topStreakersThisWeek',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Record a Video`
+  String get recordAVideo {
+    return Intl.message(
+      'Record a Video',
+      name: 'recordAVideo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write about you progress`
+  String get writeAboutYouProgress {
+    return Intl.message(
+      'Write about you progress',
+      name: 'writeAboutYouProgress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share Your Journey With Words`
+  String get shareYourJourneyWithWords {
+    return Intl.message(
+      'Share Your Journey With Words',
+      name: 'shareYourJourneyWithWords',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write Here`
+  String get writeHere {
+    return Intl.message('Write Here', name: 'writeHere', desc: '', args: []);
+  }
+
+  /// `Community Challenges`
+  String get communityChallenges {
+    return Intl.message(
+      'Community Challenges',
+      name: 'communityChallenges',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Put money on your goals and win big!`
+  String get putMoneyOnYourGoalsAndWinBig {
+    return Intl.message(
+      'Put money on your goals and win big!',
+      name: 'putMoneyOnYourGoalsAndWinBig',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Explore Pots`
+  String get explorePots {
+    return Intl.message(
+      'Explore Pots',
+      name: 'explorePots',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Category Leaderboards`
+  String get categoryLeaderboards {
+    return Intl.message(
+      'Category Leaderboards',
+      name: 'categoryLeaderboards',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leaderboard`
+  String get leaderboard {
+    return Intl.message('Leaderboard', name: 'leaderboard', desc: '', args: []);
+  }
+
+  /// `Pot Split with:`
+  String get potSplitWith {
+    return Intl.message(
+      'Pot Split with:',
+      name: 'potSplitWith',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Performance Based`
+  String get performanceBased {
+    return Intl.message(
+      'Performance Based',
+      name: 'performanceBased',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Challenge pots`
+  String get challengePots {
+    return Intl.message(
+      'Challenge pots',
+      name: 'challengePots',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Challenge Pots`
+  String get challengesPots {
+    return Intl.message(
+      'Challenge Pots',
+      name: 'challengesPots',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pots`
+  String get pots {
+    return Intl.message('Pots', name: 'pots', desc: '', args: []);
+  }
+
+  /// `Challenge Title`
+  String get challengeTitle {
+    return Intl.message(
+      'Challenge Title',
+      name: 'challengeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Description`
+  String get description {
+    return Intl.message('Description', name: 'description', desc: '', args: []);
+  }
+
+  /// `Challenge Details`
+  String get challengeDetails {
+    return Intl.message(
+      'Challenge Details',
+      name: 'challengeDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step 1 of 3`
+  String get step1Of3 {
+    return Intl.message('Step 1 of 3', name: 'step1Of3', desc: '', args: []);
+  }
+
+  /// `Create Challenge Pot`
+  String get createChallengePot {
+    return Intl.message(
+      'Create Challenge Pot',
+      name: 'createChallengePot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create`
+  String get create {
+    return Intl.message('Create', name: 'create', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

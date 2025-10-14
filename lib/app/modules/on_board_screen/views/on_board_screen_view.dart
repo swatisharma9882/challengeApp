@@ -24,8 +24,7 @@ class OnBoardScreenView extends GetView<OnBoardScreenController> {
       body: Stack(
         children: [
           Obx(() {
-            if (!controller.isInitialized.value ||
-                !controller.videoController.value.isInitialized) {
+            if (!controller.isInitialized.value || !controller.videoController.value.isInitialized) {
               return Shimmer(
                 duration: const Duration(seconds: 3),
                 interval: const Duration(seconds: 5),
@@ -53,33 +52,27 @@ class OnBoardScreenView extends GetView<OnBoardScreenController> {
           Align(
             alignment: Alignment.topLeft,
             child: Padding(
-              padding: EdgeInsets.only(
-                top: SizeConfig.getHeight(40),
-                left: SizeConfig.getWidth(10),
-              ),
-              child: Image.asset(
-                AppImages.logo,
-                width: SizeConfig.getWidth(96),
-                height: SizeConfig.getHeight(74),
-              ),
+              padding: EdgeInsets.only(top: SizeConfig.getHeight(40), left: SizeConfig.getWidth(10)),
+              child: Image.asset(AppImages.logo, width: SizeConfig.getWidth(96), height: SizeConfig.getHeight(74)),
             ),
           ),
           Align(
             alignment: Alignment.topRight,
             child: Padding(
-              padding: EdgeInsets.only(
-                top: SizeConfig.getHeight(40),
-                right: SizeConfig.getWidth(25),
+              padding: EdgeInsets.only(top: SizeConfig.getHeight(40), right: SizeConfig.getWidth(25)),
+              child: CustomButton(
+                onPressed: () {
+                  controller.videoController.pause();
+                  Get.toNamed('/sign-in-screen');
+                },
+                text: S.of(context).skip,
               ),
-              child: CustomButton(onPressed: () {}, text: S.of(context).skip),
             ),
           ),
 
           Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: AppColors.onBoardingBlackGradient,
-              ),
+            child: IgnorePointer(
+              child: Container(decoration: BoxDecoration(gradient: AppColors.onBoardingBlackGradient)),
             ),
           ),
 
@@ -109,10 +102,13 @@ class OnBoardScreenView extends GetView<OnBoardScreenController> {
                   ),
                   SizedBox(height: SizeConfig.getHeight(25)),
 
-                  GradientButton(onPressed: () {
-                    controller.videoController.pause();
-                    Get.toNamed('/sign-up-screen');
-                  }, text: S.of(context).createAnAccount),
+                  GradientButton(
+                    onPressed: () {
+                      controller.videoController.pause();
+                      Get.toNamed('/sign-up-screen');
+                    },
+                    text: S.of(context).createAnAccount,
+                  ),
                   SizedBox(height: SizeConfig.getHeight(50)),
                   CustomRichText(
                     normalText: S.of(context).alreadyHaveAnAccount,

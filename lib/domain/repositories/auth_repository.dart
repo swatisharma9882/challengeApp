@@ -27,4 +27,7 @@ abstract class AuthRepository {
   Future<ApiResult<VerifyOtpResponse>> forgetVerifyOtp(VerifyOtpRequest request);
 
   Future<ApiResult<SuccessResponseModel>> resetNewPassword(ResetPasswordRequest request);
+
+  Future<ApiResult<SuccessResponseModel>> logout();
+
 }

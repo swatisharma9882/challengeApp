@@ -36,7 +36,7 @@ class AppTextStyles {
   );
 
   static TextStyle headlineMedium = TextStyle(
-    fontSize: SizeConfig.getTextSize(28),
+    fontSize: SizeConfig.getTextSize(24),
     fontWeight: FontWeight.w500,
     color: AppColors.black,
     fontFamily: fontFamily,

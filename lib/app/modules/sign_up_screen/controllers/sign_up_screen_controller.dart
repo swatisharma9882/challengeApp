@@ -8,7 +8,6 @@ import 'package:sworn_app/data/model/request_model/sign_up_request.dart';
 import 'package:sworn_app/data/model/response_model/sign_up_response.dart';
 import 'package:sworn_app/domain/entities/mixins/validation_mixin.dart';
 import 'package:sworn_app/domain/repositories/auth_repository.dart';
-import 'package:sworn_app/presentation/widgets/common_loader.dart';
 import 'package:sworn_app/presentation/widgets/common_snackbar.dart';
 
 
@@ -29,7 +28,7 @@ class SignUpScreenController extends GetxController with ValidationMixin {
   final RxBool isLoading = false.obs;
   final Rxn<SignupResponse> signUpResponse = Rxn();
 
-  Future<void> submitSignup(String type, {User? googleUser}) async {
+  Future<void> submitSignup(String type,  {User? googleUser}) async {
     if (isLoading.value) return;
 
     try {
@@ -61,11 +60,18 @@ class SignUpScreenController extends GetxController with ValidationMixin {
 
       if (result is ApiSuccess<SignupResponse>) {
         signUpResponse.value = result.data;
-        AppStorage().saveUserEmail(signUpResponse.value?.data?.email ?? '');
+
         SnackBarUtil.showSuccess(result.data.message);
 
         if (type == 'GOOGLE') {
-          Get.offAllNamed(Routes.BOTTOM_NAV_BAR_SCREEN);
+          bool questionsDone = AppStorage().getIsQuestionCompleted()??false;
+          if(questionsDone){
+
+            Get.offAllNamed(Routes.BOTTOM_NAV_BAR_SCREEN);
+          }else{
+            Get.offAllNamed(Routes.QUESTIONS_SCREEN);
+          }
+
         } else {
           Get.toNamed(Routes.VERIFY_OTP_SCREEN);
         }

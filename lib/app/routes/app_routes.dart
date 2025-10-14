@@ -14,7 +14,7 @@ abstract class Routes {
   static const CLOCK_IN_SCREEN = _Paths.CLOCK_IN_SCREEN;
   static const EXPLORE_SCREEN = _Paths.EXPLORE_SCREEN;
   static const PROFILE_SCREEN = _Paths.PROFILE_SCREEN;
-
+  static const CREATE_POD_SCREEN = _Paths.CREATE_POD_SCREEN;
 }
 
 abstract class _Paths {
@@ -30,4 +30,5 @@ abstract class _Paths {
   static const CLOCK_IN_SCREEN = '/clock-in-screen';
   static const EXPLORE_SCREEN = '/explore-screen';
   static const PROFILE_SCREEN = '/profile-screen';
+  static const CREATE_POD_SCREEN = '/create-pod-screen';
 }

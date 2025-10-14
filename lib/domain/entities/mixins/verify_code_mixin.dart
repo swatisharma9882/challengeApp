@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/sign_in_screen/views/widgets/new_password_widget.dart';
-import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/api/result.dart';
 import 'package:sworn_app/data/model/request_model/resend_otp_request.dart';
 import 'package:sworn_app/data/model/request_model/verify_otp_request.dart';

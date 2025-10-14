@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/sign_in_screen/views/widgets/forget_password_widget.dart';
+import 'package:sworn_app/app/modules/sign_up_screen/controllers/sign_up_screen_controller.dart';
+import 'package:sworn_app/app/services/google_signin_service.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/generated/l10n.dart';
@@ -41,7 +43,7 @@ class SignInScreenView extends GetView<SignInScreenController> {
                     iconPath: AppImages.backArrow,
                     borderColor: AppColors.black,
                     onBackTap: () {
-                      Navigator.pop(context);
+                      Get.back();
                     },
                     titleStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: AppColors.blackLight,
@@ -107,7 +109,17 @@ class SignInScreenView extends GetView<SignInScreenController> {
                   OrDivider(dividerColor: AppColors.dividerColor, text: S.of(context).or),
                   SizedBox(height: SizeConfig.getHeight(20)),
                   GestureDetector(
+                    onTap: ()async{
+                      final user = await GoogleSignInService.signInWithGoogle();
+                      if (user != null) {
+                        print('Signed in: ${user.displayName} | ${user.email}');
+                        final SignUpScreenController controller = Get.put(SignUpScreenController());
+                        controller.submitSignup('GOOGLE', googleUser: user);
+                      } else {
+                        print('Sign in canceled');
 
+                      }
+                    },
                     child: Align(
                       alignment: Alignment.center,
                       child: Container(

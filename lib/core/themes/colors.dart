@@ -10,25 +10,38 @@ class AppColors {
   static const Color primaryLight = Color(0xFFF9C924);
   static const Color primaryExtraLight = Color(0xFFF0D468);
   static const Color yellowLight = Color(0xFFFFCF18);
+  static const Color yellowLightest = Color(0xFFFFD843);
+  static const Color darkOrange = Color(0xFFF9672B);
 
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
+  static const Color textBlack = Color(0xFF1E1E1E);
   static const Color blackLight = Color(0xff1B1B1D);
   static const Color grey = Color(0xFF9E9E9E);
   static const Color lightGrey = Color(0xFFBDBDBD);
+  static const Color lightestGrey = Color(0xFFBBBBBB);
   static const Color darkGrey = Color(0xFF2C2C2C);
   static const Color blackGrey = Color.fromRGBO(255, 255, 255, 0.15);
+  static const Color textGrey = Color(0xff535353);
+  static const Color textLightGrey = Color(0xFF858585);
   static const Color dividerColor = Color(0xffECEDF2);
   static const Color otpBorderColor = Color(0xff343434);
   static const Color otpFilledColor = Color(0xff131314);
+  static const Color greyBoarder=Color(0xff707070);
+  static const Color termsColor=Color(0xffF1F1F1);
 
   static const Color textPrimary = Color(0xFFFFFFFF);
   static const Color textSecondary = Color(0xFFB3B3B3);
   static const Color textHint = Color(0xFF757575);
+  static const Color textPointer = Color(0xFFAEAEAE);
+  static const Color priceColor = Color(0xFFB5FF7D);
+
 
   static const Color success = Color(0xFF4CAF50);
   static const Color error = Color(0xFFF44336);
   static const Color warning = Color(0xFFFFC107);
+  static const Color completed = Color(0xFF00EB4E);
+  static const Color transparent = Colors.transparent;
 
   static const LinearGradient buttonGradient = LinearGradient(
     begin: Alignment.topLeft,

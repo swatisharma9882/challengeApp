@@ -1,13 +1,16 @@
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl = 'http://192.168.1.21:5000/api/v1/';
+  static const String baseUrl = 'http://192.168.1.13:5000/api/v1/';
 
   static const Map<String, String> defaultHeaders = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
   };
 
+  static const String clientId="444832949089-f0shnb70ju54phlor6bnq0pihq89gpes.apps.googleusercontent.com";
+
+  //Auth
   static const String signup = "user/signup";
   static const String signIn = "user/login";
   static const String verifyOtp = "user/verify-otp";
@@ -15,5 +18,8 @@ class ApiConstants {
   static const String addQuestions = "user/add-questions";
   static const String verifyForgetPassword = "user/verify-forget-password";
   static const String setResetPassword = "user/set-reset-password";
+  static const String logout = "user/logout";
 
+  //Create Pot
+  static const String getPotCategories = "admin/get-challenges";
 }

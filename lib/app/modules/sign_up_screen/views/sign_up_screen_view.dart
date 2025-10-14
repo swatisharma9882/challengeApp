@@ -43,7 +43,7 @@ class SignUpScreenView extends GetView<SignUpScreenController> {
                     iconPath: AppImages.backArrow,
                     borderColor: AppColors.black,
                     onBackTap: () {
-                      Navigator.pop(context);
+               Get.back();
                     },
                   ),
                   SizedBox(height: SizeConfig.getHeight(170)),
@@ -107,12 +107,11 @@ class SignUpScreenView extends GetView<SignUpScreenController> {
                               final user = await GoogleSignInService.signInWithGoogle();
                               if (user != null) {
                                 print('Signed in: ${user.displayName} | ${user.email}');
-                                controller.submitSignup('GOOGLE');
+                                controller.submitSignup('GOOGLE', googleUser: user);
                               } else {
                                 print('Sign in canceled');
 
                               }
-                              controller.submitSignup('GOOGLE');
                             },
                             child: Align(
                               alignment: Alignment.center,

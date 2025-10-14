@@ -4,6 +4,8 @@ import '../modules/bottom_nav_bar_screen/bindings/bottom_nav_bar_screen_binding.
 import '../modules/bottom_nav_bar_screen/views/bottom_nav_bar_screen_view.dart';
 import '../modules/clock_in_screen/bindings/clock_in_screen_binding.dart';
 import '../modules/clock_in_screen/views/clock_in_screen_view.dart';
+import '../modules/create_pod_screen/bindings/create_pod_screen_binding.dart';
+import '../modules/create_pod_screen/views/create_pod_screen_view.dart';
 import '../modules/explore_screen/bindings/explore_screen_binding.dart';
 import '../modules/explore_screen/views/explore_screen_view.dart';
 import '../modules/home_screen/bindings/home_screen_binding.dart';
@@ -85,6 +87,11 @@ class AppPages {
       name: _Paths.PROFILE_SCREEN,
       page: () => const ProfileScreenView(),
       binding: ProfileScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.CREATE_POD_SCREEN,
+      page: () => const CreatePodStepOneScreenView(),
+      binding: CreatePodScreenBinding(),
     ),
   ];
 }

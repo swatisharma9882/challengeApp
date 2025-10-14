@@ -4,12 +4,7 @@ class AddAnswerResponse {
   final String message;
   final AddAnswerData? data;
 
-  AddAnswerResponse({
-    required this.statusCode,
-    required this.status,
-    required this.message,
-    this.data,
-  });
+  AddAnswerResponse({required this.statusCode, required this.status, required this.message, this.data});
 
   factory AddAnswerResponse.fromJson(Map<String, dynamic> json) {
     return AddAnswerResponse(
@@ -32,7 +27,7 @@ class AddAnswerData {
   final String name;
   final String? otp;
   final String? otpExpiresAt;
-  final String password;
+  final String? password;
   final String type;
   final String updatedAt;
   final String accessToken;
@@ -51,7 +46,7 @@ class AddAnswerData {
     required this.name,
     this.otp,
     this.otpExpiresAt,
-    required this.password,
+    this.password,
     required this.type,
     required this.updatedAt,
     required this.accessToken,

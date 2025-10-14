@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sworn_app/app/modules/sign_in_screen/views/widgets/verify_code_widget.dart';
 import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/api/result.dart';
 import 'package:sworn_app/data/model/request_model/reset_password_request.dart';

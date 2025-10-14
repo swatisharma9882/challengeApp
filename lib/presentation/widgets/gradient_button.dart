@@ -47,10 +47,9 @@ class GradientButton extends StatelessWidget {
           text,
           style:
               textStyle ??
-              AppTextStyles.bodySmallBold.copyWith(
-                fontSize: SizeConfig.getTextSize(12),
-                fontWeight: FontWeight.w600,
-              ),
+                  Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
         ),
       ),
     );

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:sworn_app/data/datasources/shared_preferences.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/common_loader.dart';
 import 'package:sworn_app/presentation/widgets/gradient_button.dart';

@@ -3,13 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/api/result.dart';
-import 'package:sworn_app/data/datasources/shared_preferences.dart';
 import 'package:sworn_app/data/model/request_model/resend_otp_request.dart';
 import 'package:sworn_app/data/model/request_model/verify_otp_request.dart';
 import 'package:sworn_app/data/model/response_model/resend_otp_response.dart';
 import 'package:sworn_app/data/model/response_model/verify_otp_response.dart';
 import 'package:sworn_app/domain/repositories/auth_repository.dart';
-import 'package:sworn_app/presentation/widgets/common_loader.dart';
 import 'package:sworn_app/presentation/widgets/common_snackbar.dart';
 
 class VerifyOtpScreenController extends GetxController {

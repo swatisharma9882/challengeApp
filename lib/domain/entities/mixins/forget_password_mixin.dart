@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sworn_app/app/modules/sign_in_screen/controllers/sign_in_screen_controller.dart';
 import 'package:sworn_app/app/modules/sign_in_screen/views/widgets/verify_code_widget.dart';
 import 'package:sworn_app/core/api/result.dart';
 import 'package:sworn_app/data/datasources/shared_preferences.dart';
