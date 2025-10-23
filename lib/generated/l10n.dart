@@ -848,6 +848,156 @@ class S {
   String get create {
     return Intl.message('Create', name: 'create', desc: '', args: []);
   }
+
+  /// `Step 2 of 3`
+  String get step2Of3 {
+    return Intl.message('Step 2 of 3', name: 'step2Of3', desc: '', args: []);
+  }
+
+  /// `Challenge Settings`
+  String get challengeSettings {
+    return Intl.message(
+      'Challenge Settings',
+      name: 'challengeSettings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Duration (days)`
+  String get durationDays {
+    return Intl.message(
+      'Duration (days)',
+      name: 'durationDays',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy-in Amount`
+  String get buyInAmount {
+    return Intl.message(
+      'Buy-in Amount',
+      name: 'buyInAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy-in Amount`
+  String get buyinAmount {
+    return Intl.message(
+      'Buy-in Amount',
+      name: 'buyinAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Min Participants`
+  String get minParticipants {
+    return Intl.message(
+      'Min Participants',
+      name: 'minParticipants',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Max Participants`
+  String get maxParticipants {
+    return Intl.message(
+      'Max Participants',
+      name: 'maxParticipants',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Date`
+  String get startDate {
+    return Intl.message('Start Date', name: 'startDate', desc: '', args: []);
+  }
+
+  /// `Payout Structure`
+  String get payoutStructure {
+    return Intl.message(
+      'Payout Structure',
+      name: 'payoutStructure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Equal Split`
+  String get equalSplit {
+    return Intl.message('Equal Split', name: 'equalSplit', desc: '', args: []);
+  }
+
+  /// `All winners receive equal share of the pot`
+  String get allWinnersReceiveEqualShareOfThePot {
+    return Intl.message(
+      'All winners receive equal share of the pot',
+      name: 'allWinnersReceiveEqualShareOfThePot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payouts based on streak strength and completion quality`
+  String get payoutsBasedOnStreakStrengthAndCompletionQuality {
+    return Intl.message(
+      'Payouts based on streak strength and completion quality',
+      name: 'payoutsBasedOnStreakStrengthAndCompletionQuality',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Pot`
+  String get totalPot {
+    return Intl.message('Total Pot', name: 'totalPot', desc: '', args: []);
+  }
+
+  /// `Potential Winner Payout`
+  String get potentialWinnerPayout {
+    return Intl.message(
+      'Potential Winner Payout',
+      name: 'potentialWinnerPayout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next: Rules & Review`
+  String get nextRulesReview {
+    return Intl.message(
+      'Next: Rules & Review',
+      name: 'nextRulesReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step 3 of 3`
+  String get step3Of3 {
+    return Intl.message('Step 3 of 3', name: 'step3Of3', desc: '', args: []);
+  }
+
+  /// `Challenge Rules`
+  String get challengeRules {
+    return Intl.message(
+      'Challenge Rules',
+      name: 'challengeRules',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Rule`
+  String get addRule {
+    return Intl.message('Add Rule', name: 'addRule', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

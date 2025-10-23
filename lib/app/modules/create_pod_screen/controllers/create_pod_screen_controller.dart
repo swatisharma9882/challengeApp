@@ -1,32 +1,24 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sworn_app/domain/entities/mixins/explore_mixin/create_pod_mixin/create_pod_step_one_mixin.dart';
+import 'package:sworn_app/domain/entities/mixins/explore_mixin/create_pod_mixin/create_pot_step_one_mixin.dart';
+import 'package:sworn_app/domain/entities/mixins/explore_mixin/create_pod_mixin/create_pot_step_three_mixin.dart';
+import 'package:sworn_app/domain/entities/mixins/explore_mixin/create_pod_mixin/create_pot_step_two_mixin.dart';
+import 'package:sworn_app/domain/entities/mixins/validation_mixin.dart';
 
-class CreatePodScreenController extends GetxController with CreatePodStepOneMixin {
-  //TODO: Implement CreatePodScreenController
-
-  RxInt selectedValue = 1.obs;
-  var isChecked = false.obs;
-
-  void changeValue(int value) {
-    selectedValue.value = value;
-  }
-
-
+class CreatePodScreenController extends GetxController with ValidationMixin,CreatePotStepOneMixin,CreatePotStepTwoMixin,CreatePotStepThreeMixin {
 
   @override
   void onInit() {
     super.onInit();
-  }
-
-
-
-  @override
-  void onReady() {
-    super.onReady();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getPotCategories();
+      initRules();
+    });
   }
 
   @override
   void onClose() {
+    disposeRules();
     super.onClose();
   }
 

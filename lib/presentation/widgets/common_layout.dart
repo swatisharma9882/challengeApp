@@ -9,7 +9,9 @@ class CommonLayout extends StatelessWidget {
   final List<String>? boldWords;
   final String? rightButtonText;
   final VoidCallback? onRightButtonTap;
+  final VoidCallback? onBack;
   final double? padding;
+  final bool showBackButton;
 
   const CommonLayout({
     super.key,
@@ -18,7 +20,9 @@ class CommonLayout extends StatelessWidget {
     this.boldWords,
     this.rightButtonText,
     this.onRightButtonTap,
+    this.onBack,
     this.padding= 20,
+    this.showBackButton = true,
 
   });
 
@@ -35,6 +39,8 @@ class CommonLayout extends StatelessWidget {
                 boldWords: boldWords ?? [],
                 rightButtonText: rightButtonText,
                 onRightButtonTap: onRightButtonTap,
+                  onBack:onBack,
+                showBackButton: showBackButton,
               ),
             ),
 

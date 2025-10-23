@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import '../modules/bottom_nav_bar_screen/bindings/bottom_nav_bar_screen_binding.dart';
 import '../modules/bottom_nav_bar_screen/views/bottom_nav_bar_screen_view.dart';
+import '../modules/challenge_pot_screen/bindings/challenge_pot_screen_binding.dart';
+import '../modules/challenge_pot_screen/views/challenge_pot_screen_view.dart';
 import '../modules/clock_in_screen/bindings/clock_in_screen_binding.dart';
 import '../modules/clock_in_screen/views/clock_in_screen_view.dart';
 import '../modules/create_pod_screen/bindings/create_pod_screen_binding.dart';
@@ -92,6 +94,11 @@ class AppPages {
       name: _Paths.CREATE_POD_SCREEN,
       page: () => const CreatePodStepOneScreenView(),
       binding: CreatePodScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.CHALLENGE_POT_SCREEN,
+      page: () => const ChallengePotScreenView(),
+      binding: ChallengePotScreenBinding(),
     ),
   ];
 }

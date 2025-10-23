@@ -1,7 +1,8 @@
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl = 'http://192.168.1.13:5000/api/v1/';
+  // static const String baseUrl = 'http://192.168.1.28:5000/api/v1/';
+  static const String baseUrl = 'http://mobileappindia.com:5002/api/v1/';
 
   static const Map<String, String> defaultHeaders = {
     'Content-Type': 'application/json',
@@ -22,4 +23,6 @@ class ApiConstants {
 
   //Create Pot
   static const String getPotCategories = "admin/get-challenges";
+  static const String createChallenge = "user/create-challenge";
+  static const String getActivePots = "user/get-active-pots";
 }

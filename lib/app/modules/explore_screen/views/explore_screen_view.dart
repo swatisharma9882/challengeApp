@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:get/get.dart';
-import 'package:sworn_app/app/modules/explore_screen/views/widgets/challenge_pods_widget.dart';
 import 'package:sworn_app/app/modules/explore_screen/views/widgets/challenges/challenges_widgets.dart';
 import 'package:sworn_app/app/modules/explore_screen/views/widgets/leader_board/leader_boards_widget.dart';
 import 'package:sworn_app/app/modules/home_screen/views/widgets/community_post_widget.dart';
+import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/generated/l10n.dart';
@@ -23,6 +23,7 @@ class ExploreScreenView extends GetView<ExploreScreenController> {
     return CommonLayout(
       headerTitle: S.of(context).explore,
       boldWords: [S.of(context).explore],
+showBackButton: false,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(10)),
         child: Column(
@@ -57,7 +58,8 @@ class ExploreScreenView extends GetView<ExploreScreenController> {
                     text: S.of(context).explorePots,
                     textStyle: Theme.of(context).textTheme.bodySmall,
                     onPressed: () {
-                      Get.to(() => ChallengePodsWidget());
+                      // Get.to(() => ChallengePodsWidget());
+                      Get.toNamed(Routes.CHALLENGE_POT_SCREEN);
                     },
                     color: AppColors.blackLight,
                     borderRadius: 30,

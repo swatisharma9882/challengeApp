@@ -12,6 +12,7 @@ class CustomHeader extends StatelessWidget {
   final String? rightButtonText;
   final VoidCallback? onRightButtonTap;
   final String? rightIconPath;
+  final bool showBackButton;
 
   const CustomHeader({
     super.key,
@@ -21,6 +22,7 @@ class CustomHeader extends StatelessWidget {
     this.rightButtonText,
     this.onRightButtonTap,
     this.rightIconPath,
+    this.showBackButton = true,
   });
 
   @override
@@ -36,17 +38,16 @@ class CustomHeader extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          GestureDetector(
-            onTap: onBack ?? () => Navigator.pop(context),
-            child: SvgPicture.asset(
-              AppImages.backIcon,
-              width: SizeConfig.getWidth(32),
-              height: SizeConfig.getHeight(32),
+          if (showBackButton)
+            GestureDetector(
+              onTap: onBack ?? () => Navigator.pop(context),
+              child: SvgPicture.asset(
+                AppImages.backIcon,
+                width: SizeConfig.getWidth(32),
+                height: SizeConfig.getHeight(32),
+              ),
             ),
-          ),
-
           SizedBox(width: SizeConfig.getWidth(8)),
-
           Expanded(
             child: RichText(
               text: TextSpan(
@@ -67,20 +68,18 @@ class CustomHeader extends StatelessWidget {
           ),
 
           if (rightButtonText != null || rightIconPath != null) ...[
-           CustomElevatedButton(
-
-                padding:EdgeInsets.symmetric(horizontal: 8, vertical: 8) ,
-                      height: SizeConfig.getHeight(35),
-                      text: rightButtonText ?? '',
-                      icon: Icons.add,
-                      onPressed: () {
-                        onRightButtonTap?.call();
-                      },
-                      gradient: AppColors.textGradient,
-                      textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600,fontSize: 10),
-                      borderRadius: 22,
-                    ),
-
+            CustomElevatedButton(
+              padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              height: SizeConfig.getHeight(35),
+              text: rightButtonText ?? '',
+              icon: Icons.add,
+              onPressed: () {
+                onRightButtonTap?.call();
+              },
+              gradient: AppColors.textGradient,
+              textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600, fontSize: 10),
+              borderRadius: 22,
+            ),
           ],
         ],
       ),

@@ -17,6 +17,7 @@ class ClockInScreenView extends GetView<ClockInScreenController> {
     return CommonLayout(
       headerTitle: S.of(context).dailyCheckin,
       boldWords: [S.of(context).checkin],
+        showBackButton:false,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(20)),
         child: Column(

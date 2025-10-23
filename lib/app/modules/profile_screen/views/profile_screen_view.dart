@@ -25,7 +25,7 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              CustomHeader(title: S.of(context).profile),
+              CustomHeader(title: S.of(context).profile,showBackButton:false),
               SizedBox(height: SizeConfig.getHeight(10)),
               ProfileHeader(
                 name: "Alex Chan",

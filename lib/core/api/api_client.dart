@@ -143,6 +143,12 @@ class ApiClient {
         Options? options,
       }) async {
     try {
+
+      print('path $path');
+      print('additionalData $additionalData');
+      print('files $files');
+
+      print('options $options');
       final formMap = <String, dynamic>{};
 
       if (files != null) {

@@ -15,6 +15,7 @@ abstract class Routes {
   static const EXPLORE_SCREEN = _Paths.EXPLORE_SCREEN;
   static const PROFILE_SCREEN = _Paths.PROFILE_SCREEN;
   static const CREATE_POD_SCREEN = _Paths.CREATE_POD_SCREEN;
+  static const CHALLENGE_POT_SCREEN = _Paths.CHALLENGE_POT_SCREEN;
 }
 
 abstract class _Paths {
@@ -31,4 +32,5 @@ abstract class _Paths {
   static const EXPLORE_SCREEN = '/explore-screen';
   static const PROFILE_SCREEN = '/profile-screen';
   static const CREATE_POD_SCREEN = '/create-pod-screen';
+  static const CHALLENGE_POT_SCREEN = '/challenge-pot-screen';
 }

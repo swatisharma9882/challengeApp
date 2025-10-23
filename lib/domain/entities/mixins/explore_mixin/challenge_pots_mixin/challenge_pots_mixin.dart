@@ -8,6 +8,7 @@ mixin ChallengePotsMixin {
 
   final List<Map<String, String>> challengePodTabs = [
     {'title': 'Active'},
+    {'title': 'Available'},
     {'title': 'Completed'},
   ];
 }

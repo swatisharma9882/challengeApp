@@ -33,6 +33,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Accountability Upgrades",
     ),
     "addGoal": MessageLookupByLibrary.simpleMessage("Add Goal"),
+    "addRule": MessageLookupByLibrary.simpleMessage("Add Rule"),
+    "allWinnersReceiveEqualShareOfThePot": MessageLookupByLibrary.simpleMessage(
+      "All winners receive equal share of the pot",
+    ),
     "alreadyHaveAnAccount": MessageLookupByLibrary.simpleMessage(
       "Already have an account? ",
     ),
@@ -42,6 +46,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Basic Streak Tracking (30-day history, simple reminders)",
         ),
+    "buyInAmount": MessageLookupByLibrary.simpleMessage("Buy-in Amount"),
+    "buyinAmount": MessageLookupByLibrary.simpleMessage("Buy-in Amount"),
     "captureProofOfYourProgress": MessageLookupByLibrary.simpleMessage(
       "Capture proof of your progress",
     ),
@@ -52,6 +58,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Challenge Details",
     ),
     "challengePots": MessageLookupByLibrary.simpleMessage("Challenge pots"),
+    "challengeRules": MessageLookupByLibrary.simpleMessage("Challenge Rules"),
+    "challengeSettings": MessageLookupByLibrary.simpleMessage(
+      "Challenge Settings",
+    ),
     "challengeTitle": MessageLookupByLibrary.simpleMessage("Challenge Title"),
     "challengesPots": MessageLookupByLibrary.simpleMessage("Challenge Pots"),
     "checkin": MessageLookupByLibrary.simpleMessage("Check-in"),
@@ -95,10 +105,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Don’t have an account? ",
     ),
     "dontJustStart": MessageLookupByLibrary.simpleMessage("Don’t Just Start."),
+    "durationDays": MessageLookupByLibrary.simpleMessage("Duration (days)"),
     "emailId": MessageLookupByLibrary.simpleMessage("Email Id*"),
     "enterTheOtpYouReceivedOnYourEmailId": MessageLookupByLibrary.simpleMessage(
       "Enter the OTP you received on your email id ",
     ),
+    "equalSplit": MessageLookupByLibrary.simpleMessage("Equal Split"),
     "explore": MessageLookupByLibrary.simpleMessage("Explore"),
     "explorePots": MessageLookupByLibrary.simpleMessage("Explore Pots"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot Password? "),
@@ -121,8 +133,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Let’s Get Started!",
     ),
     "longestStreak": MessageLookupByLibrary.simpleMessage("Longest Streak"),
+    "maxParticipants": MessageLookupByLibrary.simpleMessage("Max Participants"),
+    "minParticipants": MessageLookupByLibrary.simpleMessage("Min Participants"),
     "month": MessageLookupByLibrary.simpleMessage("/ month"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "nextRulesReview": MessageLookupByLibrary.simpleMessage(
+      "Next: Rules & Review",
+    ),
     "noPhoneHourChallenge": MessageLookupByLibrary.simpleMessage(
       "No Phone Hour Challenge",
     ),
@@ -130,10 +147,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "or": MessageLookupByLibrary.simpleMessage("or"),
     "overview": MessageLookupByLibrary.simpleMessage("Overview"),
     "password": MessageLookupByLibrary.simpleMessage("Password*"),
+    "payoutStructure": MessageLookupByLibrary.simpleMessage("Payout Structure"),
+    "payoutsBasedOnStreakStrengthAndCompletionQuality":
+        MessageLookupByLibrary.simpleMessage(
+          "Payouts based on streak strength and completion quality",
+        ),
     "performanceBased": MessageLookupByLibrary.simpleMessage(
       "Performance Based",
     ),
     "potSplitWith": MessageLookupByLibrary.simpleMessage("Pot Split with:"),
+    "potentialWinnerPayout": MessageLookupByLibrary.simpleMessage(
+      "Potential Winner Payout",
+    ),
     "pots": MessageLookupByLibrary.simpleMessage("Pots"),
     "premiuminviteonlyGroups": MessageLookupByLibrary.simpleMessage(
       "Premium/Invite-Only Groups",
@@ -159,10 +184,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "signIn": MessageLookupByLibrary.simpleMessage("Sign in"),
     "signUp": MessageLookupByLibrary.simpleMessage("Sign Up"),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
+    "startDate": MessageLookupByLibrary.simpleMessage("Start Date"),
     "startYour15dayFreeTrialToday": MessageLookupByLibrary.simpleMessage(
       "*Start your 15-day Free Trial today!",
     ),
     "step1Of3": MessageLookupByLibrary.simpleMessage("Step 1 of 3"),
+    "step2Of3": MessageLookupByLibrary.simpleMessage("Step 2 of 3"),
+    "step3Of3": MessageLookupByLibrary.simpleMessage("Step 3 of 3"),
     "swornHelpsYouFinish": MessageLookupByLibrary.simpleMessage(
       "Sworn Helps You Finish.",
     ),
@@ -181,6 +209,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "topStreakersThisWeek": MessageLookupByLibrary.simpleMessage(
       "Top Streakers This Week",
     ),
+    "totalPot": MessageLookupByLibrary.simpleMessage("Total Pot"),
     "trackYourProgressAndMaintainYourStreak":
         MessageLookupByLibrary.simpleMessage(
           "Track your progress and maintain your streak.",

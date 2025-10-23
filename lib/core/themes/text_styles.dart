@@ -130,7 +130,7 @@ class AppTextStyles {
   );
 
   static const TextStyle labelSmall = TextStyle(
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: FontWeight.w400,
     color: AppColors.grey,
     fontFamily: fontFamily,
