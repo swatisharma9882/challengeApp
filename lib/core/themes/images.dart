@@ -53,6 +53,16 @@ class AppImages {
   static const String arrowGrowthIcon= 'assets/icons/arrow_growth_icon.svg';
   static const String moneyIcon= 'assets/icons/money_icon.svg';
   static const String infoIcon= 'assets/icons/info_icon.svg';
+  static const String fireIcon= 'assets/icons/fire_icon.svg';
+  static const String flagGoalIcon= 'assets/icons/flag_goal_icon.svg';
+  static const String timeDurationIcon= 'assets/icons/time_duration_icon.svg';
+  static const String userIcon= 'assets/icons/user_icon.svg';
+  static const String fileIcon= 'assets/icons/file_icon.svg';
+  static const String starBadgeIcon= 'assets/icons/star_badge_icon.svg';
+  static const String trophyOutlineIcon= 'assets/icons/trophy_outline_icon.svg';
+  static const String paymentMethodIcon= 'assets/icons/payment_method_icon.svg';
+  static const String cardOutlineIcon= 'assets/icons/card_outline_icon.svg';
+  static const String dollarIcon= 'assets/icons/dollar_icon.svg';
 
 
   static const String backgroundImage= 'assets/images/background_image.png';

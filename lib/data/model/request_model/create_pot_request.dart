@@ -13,6 +13,7 @@ class CreatePotRequest {
   final bool isPaid;
   final String? image;
   final String makeChallenge;
+  final String startDate;
 
   CreatePotRequest({
     required this.title,
@@ -27,6 +28,7 @@ class CreatePotRequest {
     required this.isPaid,
     this.image,
     required this.makeChallenge,
+    required this.startDate,
   });
 
   Map<String, File> getUploadFiles() {
@@ -52,6 +54,7 @@ class CreatePotRequest {
       'rules': rules,
       'ispaid': isPaid.toString(),
       'makechallenge': makeChallenge,
+      'StartDate': startDate,
     };
   }
 }

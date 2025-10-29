@@ -998,6 +998,11 @@ class S {
   String get addRule {
     return Intl.message('Add Rule', name: 'addRule', desc: '', args: []);
   }
+
+  /// `Details`
+  String get details {
+    return Intl.message('Details', name: 'details', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

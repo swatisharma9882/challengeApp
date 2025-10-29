@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:sworn_app/app/modules/create_pod_screen/views/create_pod_step_3_screen_view.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/core/utils/route_manager.dart';
 
 mixin CreatePotStepTwoMixin  {
@@ -50,6 +51,7 @@ mixin CreatePotStepTwoMixin  {
     );
 
     if (pickedDate != null) {
+      print('datse $pickedDate');
       startDateController.text =
       "${pickedDate.day}-${pickedDate.month}-${pickedDate.year}";
     }
@@ -60,10 +62,16 @@ mixin CreatePotStepTwoMixin  {
       print('jhj');
       return;
     }
-    Get.to(()=>CreatePodStepThreeScreenView());
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   RouteManager.navigateToWidget(CreatePodStepThreeScreenView());
-    // });
+
+
+
+    Get.to(() => CreatePodStepThreeScreenView())?.then((result) {
+      AppLogger.instance.e('hdjrhfkrejhf');
+      AppLogger.instance.e(result);
+      if (result == true) {
+        Get.back(result: true);
+      }
+    });
   }
 
   double calculatePerWinner() {

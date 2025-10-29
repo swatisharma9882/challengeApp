@@ -6,6 +6,7 @@ import 'package:sworn_app/app/modules/challenge_pot_screen/views/widgets/availab
 import 'package:sworn_app/app/modules/challenge_pot_screen/views/widgets/completed_challenge_pot_widget.dart';
 import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/themes/colors.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/core/utils/route_manager.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/comman_tab_selector.dart';
@@ -27,9 +28,16 @@ class ChallengePotScreenView extends GetView<ChallengePotScreenController> {
           boldWords: [S.of(context).pots],
           rightButtonText: 'Create',
           onRightButtonTap: () {
+            Get.toNamed(Routes.CREATE_POD_SCREEN)?.then((result) {
+              if (result == true) {
+                AppLogger.instance.e('hdjrhfkrejhf');
+              }
+            });
+
+            // controller.createFirstStepClearFields();
             RouteManager.navigateToNamed(Routes.CREATE_POD_SCREEN);
           },
-          onBack: (){
+          onBack: () {
             Get.offNamed(Routes.BOTTOM_NAV_BAR_SCREEN);
           },
 
@@ -75,11 +83,14 @@ class ChallengePotScreenView extends GetView<ChallengePotScreenController> {
         ),
 
         Obx(
-              () => controller.activeChallengePotController.isLoading.value
+          () =>
+              controller.activeChallengePotController.isLoading.value ||
+                  controller.availableChallengePotController.isLoading.value ||
+                  controller.completedChallengePotController.isLoading.value
               ? Container(
-            color: Colors.black38,
-            child: Center(child: CustomLoader()),
-          )
+                  color: Colors.black38,
+                  child: Center(child: CustomLoader()),
+                )
               : SizedBox.shrink(),
         ),
       ],

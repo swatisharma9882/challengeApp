@@ -98,6 +98,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "day": MessageLookupByLibrary.simpleMessage("Day"),
     "daysActive": MessageLookupByLibrary.simpleMessage("Days Active"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
+    "details": MessageLookupByLibrary.simpleMessage("Details"),
     "didntReceiveACode": MessageLookupByLibrary.simpleMessage(
       "Didn’t receive a code? ",
     ),

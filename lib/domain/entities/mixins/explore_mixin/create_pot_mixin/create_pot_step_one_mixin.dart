@@ -62,8 +62,20 @@ mixin CreatePotStepOneMixin  {
       SnackBarUtil.showError('Please select a category');
       return;
     }
-Get.to(()=>CreatePodStepTwoScreenView());
-    // RouteManager.navigateToWidget(CreatePodStepTwoScreenView());
+
+    Get.to(() => CreatePodStepTwoScreenView())?.then((result) {
+      if (result == true) {
+        Get.back(result: true);
+      }
+    });
+
+  }
+
+  void createFirstStepClearFields() {
+    challengeTitleController.clear();
+    descriptionController.clear();
+    selectedCategoryIndex.value = null;
+    selectedCategoryId.value=null;
   }
 
 }

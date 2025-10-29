@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sworn_app/app/modules/challenge_pot_screen/controllers/challenge_pot_screen_controller.dart';
 import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/api/result.dart';
 import 'package:sworn_app/data/model/request_model/create_pot_request.dart';
@@ -26,13 +27,11 @@ mixin CreatePotStepThreeMixin {
     try {
       isLoading.value = true;
 
-      // Validate rules
       if (request.rules.isEmpty) {
         SnackBarUtil.showError('Please add at least one rule.');
         return;
       }
 
-      // Validate image
       if (request.image == null || request.image!.isEmpty) {
         SnackBarUtil.showError('Please select an image.');
         return;
@@ -40,13 +39,13 @@ mixin CreatePotStepThreeMixin {
 
       print("All rules: $request");
 
-      var result = await createPotRepo.createChallengePod(request);
+      var result = await createPotRepo.createChallengePot(request);
 
       if (result is ApiSuccess<SuccessResponseModel>) {
         SnackBarUtil.showSuccess(result.data.message ?? '');
-
-        Get.offNamed(Routes.CHALLENGE_POT_SCREEN);
-        // RouteManager.clearAndNavigateWidget(ChallengePodsWidget());
+        Get.back(result: true);
+        // Get.delete<ChallengePotScreenController>();
+        // Get.offNamed(Routes.CHALLENGE_POT_SCREEN);
       } else if (result is ApiFailure<SuccessResponseModel>) {
         SnackBarUtil.showError(result.error.message);
       }

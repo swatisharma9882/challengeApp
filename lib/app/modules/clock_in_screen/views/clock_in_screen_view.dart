@@ -33,7 +33,7 @@ class ClockInScreenView extends GetView<ClockInScreenController> {
             ),
 
             SizedBox(height: SizeConfig.getHeight(18)),
-            GoalListSectionWidget(),
+            GoalListSectionWidget(title: 'Select Goal to Update'),
             SizedBox(height: SizeConfig.getHeight(25)),
             NoPhoneHourChallengeWidget(),
           ],

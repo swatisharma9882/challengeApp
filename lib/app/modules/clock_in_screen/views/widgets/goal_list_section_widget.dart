@@ -10,7 +10,8 @@ import 'package:sworn_app/presentation/widgets/common_icon_text_row.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 
 class GoalListSectionWidget extends GetView<ClockInScreenController> {
-  const GoalListSectionWidget({super.key});
+  final String title;
+  const GoalListSectionWidget({super.key,required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +25,7 @@ class GoalListSectionWidget extends GetView<ClockInScreenController> {
             iconPath: AppImages.targetIcon,
             iconColor: AppColors.black,
             iconSize: SizeConfig.getHeight(30),
-            text: S.of(context).selectGoalToUpdate,
+            text:title,
             spacing: SizeConfig.getWidth(5),
             textStyle: Theme.of(
               context,

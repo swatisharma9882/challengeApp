@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/core/api/result.dart';
-import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/data/model/response_model/active_pot_response.dart';
 import 'package:sworn_app/domain/repositories/create_pot_repository.dart';
@@ -13,7 +12,6 @@ class ActiveChallengePotController extends GetxController {
 
   final isLoading = false.obs;
 
-  final stepOneFormKey = GlobalKey<FormState>();
 
   final createPotRepo = Get.find<CreatePotRepository>();
   final Rxn<ActivePotsResponse> activePotsResponse = Rxn();
@@ -61,15 +59,13 @@ class ActiveChallengePotController extends GetxController {
     try {
       isLoading.value = true;
 
-      var result = await createPotRepo.getActivePods();
+      var result = await createPotRepo.getActivePots();
       if (result is ApiSuccess<ActivePotsResponse>) {
         activePotsResponse.value = result.data;
 
         final random = Random();
 
-        // Already a List<ActivePotItem>, no cast needed
         final List<ActivePotItem> challenges = (result.data.data?.data ?? []).map((item) {
-          // Apply gradient configs
           final config = gradientConfigs[random.nextInt(gradientConfigs.length)];
           item.gradient = config['gradient'] as List<Color>;
           item.categoryBg = config['categoryBg'] as Color;
@@ -94,7 +90,6 @@ class ActiveChallengePotController extends GetxController {
 
   @override
   void onInit() {
-    // loadActiveChallenges();
     WidgetsBinding.instance.addPostFrameCallback((v) {
       getActivePot();
     });
@@ -102,14 +97,5 @@ class ActiveChallengePotController extends GetxController {
 
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
 
 }

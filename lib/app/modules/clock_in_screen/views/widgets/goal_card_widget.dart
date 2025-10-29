@@ -79,13 +79,12 @@ class GoalCardWidget extends StatelessWidget {
           ),
           SizedBox(height: SizeConfig.getHeight(5)),
 
-          // Streak + Progress Text
           Row(
             children: [
               SvgPicture.asset(AppImages.streakIcon),
               SizedBox(width: SizeConfig.getWidth(3)),
               Text(streak, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Color(0xff858585))),
-              SizedBox(width: SizeConfig.getWidth(100)),
+             Spacer(),
               Text(progressText, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Color(0xff858585))),
             ],
           ),

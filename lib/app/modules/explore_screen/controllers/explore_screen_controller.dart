@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sworn_app/app/modules/challenge_pot_screen/controllers/active_challenge_pot_controller.dart';
-import 'package:sworn_app/domain/entities/mixins/explore_mixin/challenge_pots_mixin/challenge_pots_mixin.dart';
-import 'package:sworn_app/domain/entities/mixins/explore_mixin/challenge_pots_mixin/completed_challenge_pots_mixin.dart';
-import 'package:sworn_app/domain/entities/mixins/explore_mixin/community_mixin.dart';
-import 'package:sworn_app/domain/entities/mixins/explore_mixin/explore_challenges_mixin.dart';
+import 'package:sworn_app/app/modules/explore_screen/controllers/challenge_list_controller.dart';
+import 'package:sworn_app/app/modules/explore_screen/controllers/community_post_controller.dart';
 import 'package:sworn_app/domain/entities/mixins/explore_mixin/leader_board_row_mixin.dart';
 
-class ExploreScreenController extends GetxController with ExploreChallengesMixin,LeaderBoardRowMixin,CommunityMixin {
-
+class ExploreScreenController extends GetxController with LeaderBoardRowMixin {
 
   var selectedIndex = 0.obs;
-
-  final PageController pageController = PageController();
 
   final List<Map<String, String>> tabs = [
     {
@@ -27,21 +21,25 @@ class ExploreScreenController extends GetxController with ExploreChallengesMixin
     },
   ];
 
+  final ChallengeListController challengeListController = Get.find();
+  final CommunityPostController communityPostController = Get.find();
+
 
   @override
   void onInit() {
     super.onInit();
-    loadChallenges();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      challengeListController.getChallengeData();
+    });
   }
 
   @override
   void onReady() {
+    challengeListController.getChallengeData();
     super.onReady();
   }
 
-  @override
-  void onClose() {
-    super.onClose();
-  }
+
 
 }

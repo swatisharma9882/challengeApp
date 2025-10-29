@@ -14,6 +14,8 @@ import '../modules/home_screen/bindings/home_screen_binding.dart';
 import '../modules/home_screen/views/home_screen_view.dart';
 import '../modules/on_board_screen/bindings/on_board_screen_binding.dart';
 import '../modules/on_board_screen/views/on_board_screen_view.dart';
+import '../modules/pot_payment_screen/bindings/pot_payment_screen_binding.dart';
+import '../modules/pot_payment_screen/views/pot_payment_screen_view.dart';
 import '../modules/profile_screen/bindings/profile_screen_binding.dart';
 import '../modules/profile_screen/views/profile_screen_view.dart';
 import '../modules/questions_screen/bindings/questions_screen_binding.dart';
@@ -99,6 +101,11 @@ class AppPages {
       name: _Paths.CHALLENGE_POT_SCREEN,
       page: () => const ChallengePotScreenView(),
       binding: ChallengePotScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.POT_PAYMENT_SCREEN,
+      page: () => const PotPaymentScreenView(),
+      binding: PotPaymentScreenBinding(),
     ),
   ];
 }

@@ -4,9 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/controllers/active_challenge_pot_controller.dart';
+import 'package:sworn_app/app/modules/challenge_pot_screen/views/widgets/pot_detail_screen.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/core/utils/app_logger.dart';
+import 'package:sworn_app/data/datasources/shared_preferences.dart';
 import 'package:sworn_app/presentation/widgets/common_loader.dart';
 import 'package:sworn_app/presentation/widgets/custom_elevated_button.dart';
 import 'package:sworn_app/presentation/widgets/gradient_button.dart';
@@ -19,7 +21,7 @@ class ActiveChallengePotWidget extends GetView<ActiveChallengePotController> {
   Widget build(BuildContext context) {
     return Obx(() {
       if (controller.activeChallenges.isEmpty) {
-        return Center(child: Text('No data found'));
+        return Center(child: Text('No data found', style: Theme.of(context).textTheme.labelLarge));
       }
       return ListView.separated(
         physics: NeverScrollableScrollPhysics(),
@@ -28,7 +30,6 @@ class ActiveChallengePotWidget extends GetView<ActiveChallengePotController> {
         separatorBuilder: (_, __) => SizedBox(height: SizeConfig.getHeight(30)),
         itemBuilder: (context, index) {
           final challenge = controller.activeChallenges[index];
-          AppLogger.instance.e(controller.activeChallenges[index].potId?.image);
           final List<Color> colors = challenge.gradient ?? [Colors.grey, Colors.grey];
           final Color categoryBg = challenge.categoryBg ?? Colors.black;
           final Color categoryText = challenge.categoryText ?? Colors.white;
@@ -183,7 +184,9 @@ class ActiveChallengePotWidget extends GetView<ActiveChallengePotController> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CustomElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Get.to(PotDetailScreen());
+                        },
                         text: 'View Detail',
                         isOutlined: true,
                         height: SizeConfig.getHeight(45),

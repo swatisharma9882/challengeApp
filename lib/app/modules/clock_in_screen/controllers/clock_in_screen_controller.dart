@@ -9,21 +9,21 @@ class ClockInScreenController extends GetxController {
   var goals = <Map<String, dynamic>>[
     {
       'title': '1000 Steps daily',
-      'streak': '7 Day Streak',
-      'progress': 0.64,
-      'progressText': '22% Complete',
+      'streak': '30/30 days',
+      'progress': 1.0,
+      'progressText': 'Completed 15/02/2023',
       'status': 'completed',
     },
     {
       'title': 'Drink 2L Water',
-      'streak': '4 Day Streak',
-      'progress': 0.45,
-      'progressText': '45% Complete',
+      'streak': '30/30 days',
+      'progress': 1.0,
+      'progressText': 'Completed 15/12/2023',
       'status': 'pending',
     },
     {
       'title': 'Read 20 Pages',
-      'streak': '10 Day Streak',
+      'streak': '04/30 days',
       'progress': 0.8,
       'progressText': '80% Complete',
       'status': 'grace',

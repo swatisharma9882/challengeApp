@@ -10,6 +10,12 @@ class ProfileScreenController extends GetxController {
   final selectedTab = 0.obs;
   final isLoading = false.obs;
 
+  final List<Map<String, String>> profileTabs = [
+    {'title': 'Overview'},
+    {'title': 'Badges'},
+    {'title': 'History'},
+  ];
+
   final Rxn<SuccessResponseModel> successResponseModel = Rxn();
   final authRepo = Get.find<AuthRepository>();
 

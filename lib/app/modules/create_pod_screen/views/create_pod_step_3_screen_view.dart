@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/core/utils/helpers.dart';
 import 'package:sworn_app/data/model/request_model/create_pot_request.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/common_layout.dart';
@@ -272,7 +273,8 @@ class CreatePodStepThreeScreenView extends GetView<CreatePodScreenController> {
                     text: 'Next: Rules & Review',
                     onPressed: () {
 
-
+                      final parsedDate = Helpers().convertToIsoUtc(controller.startDateController.text);
+                      print('parsedDate $parsedDate');
                       final rules =controller.rulesControllers
                           .map((c) => c.text.trim())
                           .where((text) => text.isNotEmpty)
@@ -290,6 +292,7 @@ class CreatePodStepThreeScreenView extends GetView<CreatePodScreenController> {
                         rules: rules,
                         isPaid: true,
                         makeChallenge: controller.isChecked.value == false ? "public" : "private",
+                     startDate:parsedDate
                       );
 
 // Pass request to the function

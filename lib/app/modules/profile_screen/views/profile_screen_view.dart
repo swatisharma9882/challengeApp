@@ -7,6 +7,7 @@ import 'package:sworn_app/app/modules/profile_screen/views/widgets/profile_histo
 import 'package:sworn_app/app/modules/profile_screen/views/widgets/profile_overview_widget.dart';
 import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/generated/l10n.dart';
+import 'package:sworn_app/presentation/widgets/comman_tab_selector.dart';
 import 'package:sworn_app/presentation/widgets/custom_header.dart';
 import 'package:sworn_app/presentation/widgets/custom_tab_view.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
@@ -20,14 +21,14 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(20)),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              CustomHeader(title: S.of(context).profile,showBackButton:false),
-              SizedBox(height: SizeConfig.getHeight(10)),
-              ProfileHeader(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            CustomHeader(title: S.of(context).profile,showBackButton:false),
+            SizedBox(height: SizeConfig.getHeight(10)),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(20)),
+              child: ProfileHeader(
                 name: "Alex Chan",
                 rankAndPoints: "Rank #23 • 2450 points",
                 profileImage: null,
@@ -50,32 +51,35 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
                   ),
                 ],
               ),
-              SizedBox(height: SizeConfig.getHeight(30)),
-              Obx(
-                () => CustomTabs(
-                  tabs: [S.of(context).overview, S.of(context).badges, S.of(context).history],
-                  selectedIndex: controller.selectedTab.value,
-                  onChanged: (index) {
-                    controller.selectedTab.value = index;
-                  },
-                ),
+            ),
+            SizedBox(height: SizeConfig.getHeight(30)),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(20)),
+              child: CustomTabSelector(
+                selectedIndex: controller.selectedTab,
+                tabs: controller.profileTabs,
+                verticalPadding: SizeConfig.getHeight(8),
+                horizontalPadding: SizeConfig.getWidth(16),
+                showIcon: false,
               ),
+            ),
 
-              SizedBox(height: SizeConfig.getHeight(20)),
-              Obx(() {
-                switch (controller.selectedTab.value) {
-                  case 0:
-                    return ProfileOverviewWidget();
-                  case 1:
-                    return ProfileBadgesWidget();
-                  case 2:
-                    return ProfileHistoryWidget();
-                  default:
-                    return SizedBox.shrink();
-                }
-              }),
-            ],
-          ),
+            SizedBox(height: SizeConfig.getHeight(20)),
+            Obx(() {
+              switch (controller.selectedTab.value) {
+                case 0:
+                  return ProfileOverviewWidget();
+                case 1:
+                  return ProfileBadgesWidget();
+                case 2:
+                  return ProfileHistoryWidget();
+                default:
+                  return SizedBox.shrink();
+              }
+            }),
+            Image.asset(AppImages.bottomImage),
+            SizedBox(height: SizeConfig.getHeight(25)),
+          ],
         ),
       ),
     );
