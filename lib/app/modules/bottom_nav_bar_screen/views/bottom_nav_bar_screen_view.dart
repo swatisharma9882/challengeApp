@@ -11,88 +11,56 @@ import '../controllers/bottom_nav_bar_screen_controller.dart';
 
 class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
   const BottomNavBarScreenView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Obx(() => IndexedStack(
-        index: controller.selectedIndex.value,
-        children: controller.pages,
-      )),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Color(0xff1D1F24),
-          border: Border(top: BorderSide(color: AppColors.black, width: 1)),
-        ),
-        child: Stack(
-          children: [
-            Obx(
-              () => Positioned(
-                top: 0,
-                left: _getIndicatorPosition(),
-                child: Container(
-                  width: _getIndicatorWidth(),
-                  height: 1,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.textGradient,
-                    borderRadius: BorderRadius.circular(1.5),
-                  ),
+      bottomNavigationBar: _buildBottomNav(context),
+    );
+  }
+
+  Widget _buildBottomNav(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xff1D1F24),
+        border: Border(top: BorderSide(color: Colors.black, width: 1)),
+      ),
+      child: Stack(
+        children: [
+          Obx(
+                () => Positioned(
+              top: 0,
+              left: _getIndicatorPosition(),
+              child: Container(
+                width: _getIndicatorWidth(),
+                height: 1,
+                decoration: BoxDecoration(
+                  gradient: AppColors.textGradient,
+                  borderRadius: BorderRadius.circular(1.5),
                 ),
               ),
             ),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: SizeConfig.getHeight(25)),
-              child: Obx(
-                () => Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    buildTab(
-                      context: context,
-                      index: 0,
-                      iconSelected: AppImages.selectedHomeIcon,
-                      iconUnselected: AppImages.unselectedHomeIcon,
-                      label: S.of(context).home,
-                    ),
-                    buildTab(
-                      context: context,
-                      index: 1,
-                      iconSelected: AppImages.selectedClockIcon,
-                      iconUnselected: AppImages.unselectedClockIcon,
-                      label: S.of(context).clockin,
-                    ),
-                    buildTab(
-                      context: context,
-                      index: 2,
-                      iconSelected: AppImages.selectedExploreIcon,
-                      iconUnselected: AppImages.unselectedExploreIcon,
-                      label: S.of(context).explore,
-                    ),
-                    buildTab(
-                      context: context,
-                      index: 3,
-                      iconSelected: AppImages.selectedProfileIcon,
-                      iconUnselected: AppImages.unselectedProfileIcon,
-                      label: S.of(context).profile,
-                    ),
-                  ],
-                ),
+          ),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: SizeConfig.getHeight(25)),
+            child: Obx(
+                  () => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildTab(context, 0, AppImages.selectedHomeIcon, AppImages.unselectedHomeIcon, S.of(context).home),
+                  _buildTab(context, 1, AppImages.selectedClockIcon, AppImages.unselectedClockIcon, S.of(context).clockin),
+                  _buildTab(context, 2, AppImages.selectedExploreIcon, AppImages.unselectedExploreIcon, S.of(context).explore),
+                  _buildTab(context, 3, AppImages.selectedProfileIcon, AppImages.unselectedProfileIcon, S.of(context).profile),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
-
-
-  Widget buildTab({
-    required BuildContext context,
-    required int index,
-    required String iconSelected,
-    required String iconUnselected,
-    required String label,
-  }) {
-
+  Widget _buildTab(BuildContext context, int index, String iconSelected, String iconUnselected, String label) {
     final controller = Get.find<BottomNavBarScreenController>();
 
     return GestureDetector(
@@ -119,14 +87,11 @@ class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
 
   double _getIndicatorPosition() {
     final screenWidth = SizeConfig.screenWidth;
-    final padding = 16;
+    const padding = 16.0;
     final availableWidth = screenWidth - padding;
-
     final tabWidth = availableWidth / 4;
-
     final selectedIndex = controller.selectedIndex.value;
     final tabCenter = 10 + (tabWidth * selectedIndex) + (tabWidth / 2);
-
     return tabCenter - (_getIndicatorWidth() / 2);
   }
 
@@ -135,7 +100,6 @@ class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
       case 0:
         return SizeConfig.getWidth(90);
       case 1:
-        return SizeConfig.getWidth(105);
       case 2:
         return SizeConfig.getWidth(105);
       case 3:
@@ -145,3 +109,5 @@ class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
     }
   }
 }
+
+

@@ -12,10 +12,11 @@ import 'package:sworn_app/presentation/widgets/common_icon_text_row.dart';
 import 'package:sworn_app/presentation/widgets/gradient_button.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 
-class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
-  final String? title;
-  final String? potId;
-  const NoPhoneHourChallengeWidget({super.key, this.title,this.potId});
+class UploadChallengeFileWidget extends GetView<ClockInScreenController> {
+  final String title;
+  final String potId;
+  final bool isFromCheckIn;
+  const UploadChallengeFileWidget({super.key, required this.title,required this.potId,required this.isFromCheckIn});
 
   @override
   Widget build(BuildContext context) {
@@ -176,7 +177,7 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
                     ),
                     SizedBox(height: SizeConfig.getHeight(15)),
                     TextField(
-                      controller:controller.checkInTextController,
+                      controller: controller.checkInTextController,
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         filled: true,
@@ -218,21 +219,11 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
               AppLogger.instance.e(controller.checkInTextController.text);
 
               final request = DailyCheckInRequest(
-                  text: controller.checkInTextController.text.trim(), potId:potId??'' ,post: controller.selectedMedia.value?.path
-                  // description: controller.descriptionController.text.trim(),
-                  // challengeCategory: controller.selectedCategoryId.value ?? '',
-                  // duration: int.parse(controller.durationController.text.trim()), // corrected
-                  // amount: int.parse(controller.buyAmountController.text.trim()),
-                  // minParticipants: int.parse(controller.minParticipantsController.text.trim()),
-                  // maxParticipants: int.parse(controller.maxParticipantsController.text.trim()),
-                  // payout: controller.selectedPayoutStructure.value,
-                  // image: controller.selectedMedia.value?.path,
-                  // rules: rules,
-                  // isPaid: true,
-                  // makeChallenge: controller.isChecked.value == false ? "public" : "private",
-                  // startDate:parsedDate, potId: ''
+                text: controller.checkInTextController.text.trim(),
+                potId: potId ?? '',
+                post: controller.selectedMedia.value?.path,
               );
-              controller.checkIn(request);
+              controller.checkIn(request,isFromCheckIn);
             },
             text: S.of(context).completeCheckin,
             height: SizeConfig.getHeight(50),

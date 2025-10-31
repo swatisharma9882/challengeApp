@@ -10,7 +10,9 @@ import 'package:sworn_app/presentation/widgets/size_config.dart';
 
 class GoalListSectionWidget extends GetView<ClockInScreenController> {
   final String title;
-  const GoalListSectionWidget({super.key,required this.title});
+  final void Function(String title, String potId)? onTap;
+
+  const GoalListSectionWidget({super.key,required this.title,this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -36,18 +38,26 @@ class GoalListSectionWidget extends GetView<ClockInScreenController> {
             child: Obx(
               () => ListView.separated(
                 itemBuilder: (context, index) {
-                  final goal = controller.goals[index];
-                  return GoalCardWidget(
-                    title: goal['title'],
-                    streak: goal['streak'],
-                    progress: goal['progress'],
-                    progressText: goal['progressText'],
-                    status: goal['status'],
-                    graceRemainingHours: goal['graceRemainingHours'] ?? 0,
+                  final goal = controller.pendingPotData[index];
+                  return GestureDetector(
+                    onTap: () {
+                      onTap!(
+                        goal.challenge?.title ?? '',
+                        goal.potId ?? '',
+                      );
+                    },
+                    child: GoalCardWidget(
+                      title: goal.challenge?.title??'',
+                      streak: '${goal.streak} day streak',
+                      progress: goal.completionPercent??0.0,
+                      progressText:'${goal.completionPercent?.toStringAsFixed(0)}% complete',
+                      status: goal.taskStatus??'pending',
+                      graceRemainingHours:  0,
+                    ),
                   );
                 },
                 separatorBuilder: (context, index) => SizedBox(height: SizeConfig.getHeight(10)),
-                itemCount: controller.goals.length,
+                itemCount: controller.pendingPotData.length,
               ),
             ),
           ),

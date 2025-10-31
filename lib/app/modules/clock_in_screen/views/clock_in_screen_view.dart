@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/clock_in_screen/views/widgets/goal_list_section_widget.dart';
-import 'package:sworn_app/app/modules/clock_in_screen/views/widgets/no_phone_hour_challenge_widget.dart';
+import 'package:sworn_app/app/modules/clock_in_screen/views/widgets/upload_challenge_file_widget.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/generated/l10n.dart';
@@ -28,7 +28,7 @@ class ClockInScreenView extends GetView<ClockInScreenController> {
     return CommonLayout(
       headerTitle: S.of(context).dailyCheckin,
       boldWords: [S.of(context).checkin],
-      showBackButton: fromCheckIn ? false : true,
+      // showBackButton: fromCheckIn ? false : true,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(20)),
         child: Column(
@@ -46,7 +46,7 @@ class ClockInScreenView extends GetView<ClockInScreenController> {
             SizedBox(height: SizeConfig.getHeight(18)),
             fromCheckIn ? GoalListSectionWidget(title: 'Select Goal to Update') : SizedBox.shrink(),
             fromCheckIn ? SizedBox(height: SizeConfig.getHeight(25)) : SizedBox.shrink(),
-            NoPhoneHourChallengeWidget(title: titleText,potId:id),
+            UploadChallengeFileWidget(title: titleText??'',potId:id??'', isFromCheckIn: fromCheckIn,),
           ],
         ),
       ),
