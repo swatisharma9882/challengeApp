@@ -90,7 +90,7 @@ class ChallengeData {
           ? ChallengeCategory.fromJson(json['challengeCategory'])
           : null,
       duration: json['duration'] ?? 0,
-      amount: json['amount'],
+      amount: json['amount']??0,
       minParticipants: json['Minperticipants'] ?? 0,
       maxParticipants: json['Maxperticipants'] ?? 0,
       image: json['image'] ?? '',

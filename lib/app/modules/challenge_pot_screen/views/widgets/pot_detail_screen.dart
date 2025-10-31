@@ -1,16 +1,24 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/data/model/response_model/pod_detail_response.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/common_layout.dart';
 import 'package:sworn_app/presentation/widgets/gradient_button.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 
 class PotDetailScreen extends StatelessWidget {
-  const PotDetailScreen({super.key});
+  final PotData potData;
+  final Color categoryBg;
+  final Color categoryText;
+  final List<Color> gradient;
+
+  const PotDetailScreen({super.key, required this.potData,required this.categoryText,required this.categoryBg,required this.gradient});
 
   @override
   Widget build(BuildContext context) {
@@ -18,23 +26,69 @@ class PotDetailScreen extends StatelessWidget {
       headerTitle: S.of(context).challengeDetails,
       boldWords: [S.of(context).details],
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.asset(AppImages.postImage),
+            ClipRRect(
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(16)),
+              child: CachedNetworkImage(
+                imageUrl: potData.image??'',
+                height: SizeConfig.getHeight(210),
+                width: double.infinity,
+                fit: BoxFit.cover,
+
+                placeholder: (context, url) => Shimmer(
+                  duration: const Duration(seconds: 3),
+                  interval: const Duration(seconds: 5),
+                  color: AppColors.white,
+                  colorOpacity: 0.2,
+                  enabled: true,
+                  direction: const ShimmerDirection.fromLTRB(),
+                  child: Container(
+                    height: SizeConfig.getHeight(210),
+                    width: double.infinity,
+                    color: AppColors.grey,
+                  ),
+                ),
+
+                errorWidget: (context, url, error) => Container(
+                  height: SizeConfig.getHeight(210),
+                  width: double.infinity,
+                  color: AppColors.grey,
+                  alignment: Alignment.center,
+                  child: const Icon(Icons.error, color: Colors.white, size: 40),
+                ),
+
+                imageBuilder: (context, imageProvider) => Container(
+                  height: SizeConfig.getHeight(210),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                  ),
+                ),
+              ),
+            ),
             SizedBox(height: SizeConfig.getHeight(15)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('75 Hard Challenge', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.white,fontWeight: FontWeight.w600)),
+                Text(
+                  potData.title ?? '',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyLarge?.copyWith(color: AppColors.white, fontWeight: FontWeight.w600),
+                ),
                 SvgPicture.asset(AppImages.shareIcon),
               ],
             ),
             SizedBox(height: SizeConfig.getHeight(10)),
             Text(
-              'Complete 75 days of discipline with daily workouts, diet, reading, and cold showers',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Color(0xffBEBEBE),fontWeight: FontWeight.w400)),
+              potData.description ?? '',
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: Color(0xffBEBEBE), fontWeight: FontWeight.w400),
+            ),
 
             SizedBox(height: SizeConfig.getHeight(20)),
             Row(
@@ -43,22 +97,22 @@ class PotDetailScreen extends StatelessWidget {
               children: [
                 SvgPicture.asset(AppImages.calenderIcon),
                 SizedBox(width: SizeConfig.getWidth(5)),
-                Text('75 days', style: Theme.of(context).textTheme.labelMedium?.copyWith(color: AppColors.white)),
+                Text('${potData.duration.toString()} days', style: Theme.of(context).textTheme.labelMedium?.copyWith(color: AppColors.white)),
 
                 SizedBox(width: SizeConfig.getWidth(25)),
 
                 SvgPicture.asset(AppImages.communityIcon),
                 SizedBox(width: SizeConfig.getWidth(5)),
-                Text('1234', style: Theme.of(context).textTheme.labelMedium?.copyWith(color: AppColors.white)),
+                Text(potData.totalParticipants.toString(), style: Theme.of(context).textTheme.labelMedium?.copyWith(color: AppColors.white)),
 
-                SizedBox(width: SizeConfig.getWidth(70)),
+           Spacer(),
 
                 Container(
                   alignment: Alignment.center,
                   height: SizeConfig.getHeight(25),
                   padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(15)),
-                  decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(20)),
-                  child: Text('Free', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.black)),
+                  decoration: BoxDecoration(color:potData.paidChallenge=='paid'?AppColors.priceColor: AppColors.white, borderRadius: BorderRadius.circular(20)),
+                  child: Text(potData.paidChallenge=='paid'?'\$${potData.amount.toString()}':'Free', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.black)),
                 ),
 
                 SizedBox(width: SizeConfig.getWidth(10)),
@@ -67,10 +121,10 @@ class PotDetailScreen extends StatelessWidget {
                   alignment: Alignment.center,
                   height: SizeConfig.getHeight(25),
                   padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(15)),
-                  decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(20)),
+                  decoration: BoxDecoration(color: categoryBg, borderRadius: BorderRadius.circular(20)),
                   child: Text(
-                    'Fitness',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.black),
+                  potData.challengeCategory?.content??'N/A',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color:categoryText),
                   ),
                 ),
               ],
@@ -79,10 +133,10 @@ class PotDetailScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                StatItem(AppImages.timeDurationIcon, 'Duration', '75 days', context),
-                StatItem(AppImages.userIcon, 'Participants', '1247', context),
-                StatItem(AppImages.flagGoalIcon, 'Success Rate', '23%', context),
-                StatItem(AppImages.fireIcon, 'Avg Streak', '45 days', context),
+                statItem(AppImages.timeDurationIcon, 'Duration', '${potData.duration} days', context),
+                statItem(AppImages.userIcon, 'Participants', potData.totalParticipants.toString(), context),
+                statItem(AppImages.flagGoalIcon, 'Success Rate', '23%', context),
+                statItem(AppImages.fireIcon, 'Avg Streak', '45 days', context),
               ],
             ),
             SizedBox(height: SizeConfig.getHeight(25)),
@@ -93,31 +147,51 @@ class PotDetailScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: SizeConfig.getHeight(5)),
-            challengeRules('Follow a structured diet with no cheat meals or alcohol', context),
-            SizedBox(height: SizeConfig.getHeight(7)),
-            challengeRules('Follow a structured diet with no cheat meals or alcohol', context),
-            SizedBox(height: SizeConfig.getHeight(7)),
-            challengeRules('Follow a structured diet with no cheat meals or alcohol', context),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: SizeConfig.getHeight(5)),
+                if (potData.rules != null && potData.rules!.isNotEmpty)
+                  ...potData.rules!.map((rule) {
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: SizeConfig.getHeight(7)),
+                      child: challengeRules(rule, context),
+                    );
+                  })
+                else
+                  Text(
+                    'No rules available',
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelSmall
+                        ?.copyWith(color: AppColors.white),
+                  ),
+                SizedBox(height: SizeConfig.getHeight(15)),
+              ],
+            ),
             SizedBox(height: SizeConfig.getHeight(15)),
 
-            GradientButton(onPressed: () {
-              Get.toNamed(Routes.POT_PAYMENT_SCREEN);
-            }, text: 'Join this Challenge', height: SizeConfig.getHeight(50)),
+            GradientButton(
+              onPressed: () {
+                Get.toNamed(Routes.POT_PAYMENT_SCREEN,arguments: {'potData':potData,'categoryBg':categoryBg,'categoryText':categoryText,'gradient':gradient});
+              },
+              text: 'Join this Challenge',
+              height: SizeConfig.getHeight(50),
+            ),
             SizedBox(height: SizeConfig.getHeight(30)),
             Text('Milestone Badges', style: Theme.of(context).textTheme.labelLarge),
             SizedBox(height: SizeConfig.getHeight(10)),
-            badgeItem('Day 7','Week Warrior Badge',context),
-            badgeItem('Day 21','Habit Former Badge',context),
-            badgeItem('Day 50','Unstoppable Badge',context),
-            badgeItem('Day 75','Hard Champion Badge',context),
-
+            badgeItem('Day 7', 'Week Warrior Badge', context),
+            badgeItem('Day 21', 'Habit Former Badge', context),
+            badgeItem('Day 50', 'Unstoppable Badge', context),
+            badgeItem('Day 75', 'Hard Champion Badge', context),
           ],
         ),
       ),
     );
   }
 
-  Widget StatItem(String iconPath, String title, String value, BuildContext context) {
+  Widget statItem(String iconPath, String title, String value, BuildContext context) {
     return Column(
       children: [
         Container(
@@ -154,7 +228,9 @@ class PotDetailScreen extends StatelessWidget {
         children: [
           Text(
             "• ",
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: AppColors.white, fontWeight: FontWeight.w300),
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: AppColors.white, fontWeight: FontWeight.w300),
           ),
           Expanded(
             child: Text(
@@ -164,14 +240,13 @@ class PotDetailScreen extends StatelessWidget {
               ).textTheme.labelSmall?.copyWith(color: AppColors.white, fontWeight: FontWeight.w300),
             ),
           ),
-
         ],
       ),
     );
   }
 
-  Widget badgeItem (String title,String subtitle,BuildContext context){
-    return  Padding(
+  Widget badgeItem(String title, String subtitle, BuildContext context) {
+    return Padding(
       padding: EdgeInsets.only(bottom: SizeConfig.getHeight(15)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -180,10 +255,7 @@ class PotDetailScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
             height: SizeConfig.getHeight(50),
             width: SizeConfig.getWidth(50),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.white.withValues(alpha: 0.1),
-            ),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.white.withValues(alpha: 0.1)),
             child: SvgPicture.asset(AppImages.starBadgeIcon),
           ),
           SizedBox(width: SizeConfig.getWidth(10)),
@@ -193,17 +265,15 @@ class PotDetailScreen extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: '$title\n',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: AppColors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelLarge?.copyWith(color: AppColors.white, fontWeight: FontWeight.w600),
                   ),
                   TextSpan(
                     text: subtitle,
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      fontWeight: FontWeight.w300,
-                      color: AppColors.white
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w300, color: AppColors.white),
                   ),
                 ],
               ),

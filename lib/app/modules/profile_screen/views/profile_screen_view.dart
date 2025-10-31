@@ -9,7 +9,6 @@ import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/comman_tab_selector.dart';
 import 'package:sworn_app/presentation/widgets/custom_header.dart';
-import 'package:sworn_app/presentation/widgets/custom_tab_view.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 
 import '../controllers/profile_screen_controller.dart';

@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:sworn_app/app/modules/create_pod_screen/views/create_pod_step_3_screen_view.dart';
-import 'package:sworn_app/core/utils/app_logger.dart';
-import 'package:sworn_app/core/utils/route_manager.dart';
 
 mixin CreatePotStepTwoMixin  {
   final durationController = TextEditingController();
@@ -51,27 +49,18 @@ mixin CreatePotStepTwoMixin  {
     );
 
     if (pickedDate != null) {
-      print('datse $pickedDate');
       startDateController.text =
       "${pickedDate.day}-${pickedDate.month}-${pickedDate.year}";
     }
   }
 
-  void setStepTwoParams() {
+  Future<void> setStepTwoParams() async {
     if (!stepTwoFormKey.currentState!.validate()) {
-      print('jhj');
       return;
     }
 
+  Get.to(() => CreatePodStepThreeScreenView());
 
-
-    Get.to(() => CreatePodStepThreeScreenView())?.then((result) {
-      AppLogger.instance.e('hdjrhfkrejhf');
-      AppLogger.instance.e(result);
-      if (result == true) {
-        Get.back(result: true);
-      }
-    });
   }
 
   double calculatePerWinner() {
@@ -81,6 +70,13 @@ mixin CreatePotStepTwoMixin  {
     return maxParticipants > 0 ? (buyAmount / maxParticipants) : 0;
   }
 
-
+  void createSecondStepClearFields() {
+    durationController.clear();
+    buyAmountController.clear();
+    selectedPayoutStructure.value = 'performance';
+    minParticipantsController.clear();
+    maxParticipantsController.clear();
+    startDateController.clear();
+  }
 
 }

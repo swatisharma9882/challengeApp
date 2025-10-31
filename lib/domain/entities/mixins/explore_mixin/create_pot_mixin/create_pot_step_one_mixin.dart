@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:sworn_app/app/modules/create_pod_screen/views/create_pod_step_2_screen.dart';
 import 'package:sworn_app/core/api/result.dart';
-import 'package:sworn_app/core/utils/route_manager.dart';
 import 'package:sworn_app/presentation/widgets/common_snackbar.dart';
 import 'package:sworn_app/domain/repositories/create_pot_repository.dart';
 import 'package:sworn_app/data/model/response_model/pod_categories_response.dart';
@@ -63,11 +62,7 @@ mixin CreatePotStepOneMixin  {
       return;
     }
 
-    Get.to(() => CreatePodStepTwoScreenView())?.then((result) {
-      if (result == true) {
-        Get.back(result: true);
-      }
-    });
+    Get.to(() => CreatePodStepTwoScreenView());
 
   }
 

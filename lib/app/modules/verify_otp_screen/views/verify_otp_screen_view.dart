@@ -19,7 +19,6 @@ class VerifyOtpScreenView extends GetView<VerifyOtpScreenController> {
   @override
   Widget build(BuildContext context) {
     final email = AppStorage().getUserEmail();
-    print(email);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(

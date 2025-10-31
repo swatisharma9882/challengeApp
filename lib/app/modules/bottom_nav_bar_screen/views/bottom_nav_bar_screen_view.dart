@@ -14,7 +14,10 @@ class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Obx(() => controller.pages[controller.selectedIndex.value]),
+      body: Obx(() => IndexedStack(
+        index: controller.selectedIndex.value,
+        children: controller.pages,
+      )),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Color(0xff1D1F24),
@@ -80,6 +83,8 @@ class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
     );
   }
 
+
+
   Widget buildTab({
     required BuildContext context,
     required int index,
@@ -87,17 +92,19 @@ class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
     required String iconUnselected,
     required String label,
   }) {
-    final isSelected = controller.selectedIndex.value == index;
+
+    final controller = Get.find<BottomNavBarScreenController>();
+
     return GestureDetector(
       onTap: () => controller.changeIndex(index),
       child: Row(
         children: [
           SvgPicture.asset(
-            isSelected ? iconSelected : iconUnselected,
+            controller.selectedIndex.value == index ? iconSelected : iconUnselected,
             height: SizeConfig.getHeight(24),
             width: SizeConfig.getWidth(24),
           ),
-          if (isSelected) ...[
+          if (controller.selectedIndex.value == index) ...[
             SizedBox(width: SizeConfig.getWidth(5)),
             GradientText(
               label,

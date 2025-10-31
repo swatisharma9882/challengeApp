@@ -16,9 +16,7 @@ class RouteManager {
   }
 
   static void navigateToWidget(Widget page) {
-    print('page ${page.runtimeType.toString()}');
     routeStack.add(page.runtimeType.toString());
-    print('routeStack $routeStack');
    Get.to(()=>page);
   }
 

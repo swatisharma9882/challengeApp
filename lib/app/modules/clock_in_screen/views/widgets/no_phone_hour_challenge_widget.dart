@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/clock_in_screen/controllers/clock_in_screen_controller.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
+import 'package:sworn_app/data/model/request_model/daily_check_in_request.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/comman_tab_selector.dart';
 import 'package:sworn_app/presentation/widgets/common_icon_text_row.dart';
@@ -11,7 +13,9 @@ import 'package:sworn_app/presentation/widgets/gradient_button.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 
 class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
-  const NoPhoneHourChallengeWidget({super.key});
+  final String? title;
+  final String? potId;
+  const NoPhoneHourChallengeWidget({super.key, this.title,this.potId});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +36,7 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
           IconTextRow(
             iconPath: AppImages.trophyIcon,
             iconSize: SizeConfig.getHeight(21),
-            text: S.of(context).noPhoneHourChallenge,
+            text: title ?? "",
             spacing: SizeConfig.getWidth(5),
             textStyle: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
@@ -40,6 +44,7 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
           CustomTabSelector(
             selectedIndex: controller.selectedIndex,
             tabs: controller.tabs,
+            onTabSelected: controller.onTabSelected,
             verticalPadding: SizeConfig.getHeight(8),
             horizontalPadding: SizeConfig.getWidth(16),
             showIcon: true,
@@ -67,7 +72,7 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
                     ),
                     SizedBox(height: SizeConfig.getHeight(25)),
                     GestureDetector(
-                      onTap:controller.pickPhoto,
+                      onTap: controller.pickPhoto,
                       child: Container(
                         width: SizeConfig.getWidth(180),
                         height: SizeConfig.getHeight(37),
@@ -90,11 +95,12 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
                         ),
                       ),
                     ),
+
+                    SizedBox(height: SizeConfig.getHeight(20)),
                     Obx(() {
                       if (controller.selectedMedia.value == null) return const SizedBox.shrink();
                       return Image.file(controller.selectedMedia.value!, height: 120, width: 120, fit: BoxFit.cover);
                     }),
-
                   ],
                 );
 
@@ -116,7 +122,7 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
                     ),
                     SizedBox(height: SizeConfig.getHeight(25)),
                     GestureDetector(
-                      onTap:controller.pickVideo,
+                      onTap: controller.pickVideo,
                       child: Container(
                         width: SizeConfig.getWidth(180),
                         height: SizeConfig.getHeight(37),
@@ -170,6 +176,7 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
                     ),
                     SizedBox(height: SizeConfig.getHeight(15)),
                     TextField(
+                      controller:controller.checkInTextController,
                       style: const TextStyle(color: Colors.white),
                       decoration: InputDecoration(
                         filled: true,
@@ -207,7 +214,26 @@ class NoPhoneHourChallengeWidget extends GetView<ClockInScreenController> {
           SizedBox(height: SizeConfig.getHeight(30)),
 
           GradientButton(
-            onPressed: () {},
+            onPressed: () {
+              AppLogger.instance.e(controller.checkInTextController.text);
+
+              final request = DailyCheckInRequest(
+                  text: controller.checkInTextController.text.trim(), potId:potId??'' ,post: controller.selectedMedia.value?.path
+                  // description: controller.descriptionController.text.trim(),
+                  // challengeCategory: controller.selectedCategoryId.value ?? '',
+                  // duration: int.parse(controller.durationController.text.trim()), // corrected
+                  // amount: int.parse(controller.buyAmountController.text.trim()),
+                  // minParticipants: int.parse(controller.minParticipantsController.text.trim()),
+                  // maxParticipants: int.parse(controller.maxParticipantsController.text.trim()),
+                  // payout: controller.selectedPayoutStructure.value,
+                  // image: controller.selectedMedia.value?.path,
+                  // rules: rules,
+                  // isPaid: true,
+                  // makeChallenge: controller.isChecked.value == false ? "public" : "private",
+                  // startDate:parsedDate, potId: ''
+              );
+              controller.checkIn(request);
+            },
             text: S.of(context).completeCheckin,
             height: SizeConfig.getHeight(50),
             borderRadius: 8,

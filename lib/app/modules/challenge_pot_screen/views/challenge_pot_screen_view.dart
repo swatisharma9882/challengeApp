@@ -28,14 +28,14 @@ class ChallengePotScreenView extends GetView<ChallengePotScreenController> {
           boldWords: [S.of(context).pots],
           rightButtonText: 'Create',
           onRightButtonTap: () {
-            Get.toNamed(Routes.CREATE_POD_SCREEN)?.then((result) {
+            Get.toNamed(Routes.CREATE_POT_SCREEN)?.then((result) {
               if (result == true) {
-                AppLogger.instance.e('hdjrhfkrejhf');
+                AppLogger.instance.e('result');
               }
             });
 
             // controller.createFirstStepClearFields();
-            RouteManager.navigateToNamed(Routes.CREATE_POD_SCREEN);
+            RouteManager.navigateToNamed(Routes.CREATE_POT_SCREEN);
           },
           onBack: () {
             Get.offNamed(Routes.BOTTOM_NAV_BAR_SCREEN);

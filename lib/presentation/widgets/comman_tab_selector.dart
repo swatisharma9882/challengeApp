@@ -14,7 +14,6 @@ class CustomTabSelector extends StatelessWidget {
   final double borderRadius;
   final bool showIcon;
 
-  // Add this callback
   final Function(int index)? onTabSelected;
 
   const CustomTabSelector({
@@ -46,8 +45,8 @@ class CustomTabSelector extends StatelessWidget {
 
             return GestureDetector(
               onTap: () {
-                selectedIndex.value = index;       // update selected index
-                onTabSelected?.call(index);        // call callback if provided
+                selectedIndex.value = index;
+                onTabSelected?.call(index);
               },
               child: Container(
                 margin: EdgeInsets.symmetric(vertical: SizeConfig.getHeight(5)),

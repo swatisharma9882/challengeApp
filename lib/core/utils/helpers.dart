@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
 
 class Helpers{
 
@@ -14,7 +15,7 @@ class Helpers{
       final localDateTime = DateTime(year, month, day, 15, 30);
       return localDateTime.toUtc().toIso8601String();
     } catch (e) {
-      print('Invalid date format: $inputDate');
+      AppLogger.instance.e('Invalid date format: $inputDate');
       return inputDate;
     }
   }
@@ -44,5 +45,10 @@ class Helpers{
 
     final diff = start.difference(created).inDays;
     return '${diff.abs()} days';
+  }
+
+  String formatDate(DateTime dateString) {
+    // DateTime date = DateTime.parse(dateString);
+    return DateFormat('dd-MM-yyyy').format(dateString);
   }
 }

@@ -1,22 +1,24 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/core/utils/helpers.dart';
 import 'package:sworn_app/data/model/response_model/challenge_list_response.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 import 'package:sworn_app/presentation/widgets/gradient_button.dart';
 
 class ChallengeCardWidget extends StatelessWidget {
   final ChallengeData challenge;
-  const ChallengeCardWidget({super.key, required this.challenge});
+  final VoidCallback? joinFree;
+  final VoidCallback? joinPaid;
+  const ChallengeCardWidget({super.key, required this.challenge, this.joinFree, this.joinPaid});
 
   @override
   Widget build(BuildContext context) {
-    final List<Color> colors = challenge.gradient ?? [Colors.grey, Colors.grey];
+    final List<Color> colors =
+        challenge.gradient ?? [Color(0xFFFFFFFF).withValues(alpha: 0.15), Color(0xFFBF00FF).withValues(alpha: 0.15)];
     final Color categoryBg = challenge.categoryBg ?? Colors.black;
     final Color categoryText = challenge.categoryText ?? Colors.white;
 
@@ -142,13 +144,47 @@ class ChallengeCardWidget extends StatelessWidget {
               ],
             ),
           ),
+          SizedBox(height: SizeConfig.getHeight(10)),
+          Container(
+            margin: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(16), vertical: SizeConfig.getHeight(5)),
+            padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(16)),
+
+            height: SizeConfig.getHeight(80),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Row(
+              children: [
+                SvgPicture.asset(AppImages.calenderIcon),
+                SizedBox(width: SizeConfig.getWidth(8)),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(Helpers().formatDate(challenge.startDate), style: Theme.of(context).textTheme.bodySmall),
+                    Text(
+                      '${challenge.payout}-based payout.',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Color(0xffBEBEBE)),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
-            child: GradientButton(height: 40, text: 'Join Challenge', onPressed: () {
-
-              if(     challenge.paidChallenge == 'paid'){
-                Get.toNamed(Routes.POT_PAYMENT_SCREEN);}
-            }),
+            child: GradientButton(
+              height: 40,
+              text: 'Join Challenge',
+              onPressed: () {
+                if (challenge.paidChallenge == 'paid') {
+                  joinPaid?.call();
+                } else {
+                  joinFree?.call();
+                }
+              },
+            ),
           ),
         ],
       ),

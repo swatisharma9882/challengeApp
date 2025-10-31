@@ -40,16 +40,12 @@ mixin VerifyCodeMixinController {
 
     Timer(const Duration(seconds: 2), () {
       isLoading.value = false;
-      print('OTP Verified: ${otpController.text}');
-      // Navigate to next screen if needed
-      // Get.toNamed('/next-screen');
     });
   }
 
   void retry() {
     otpController.clear();
     startTimer();
-    print("OTP resent!");
   }
 
   void startTimer() {

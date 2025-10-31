@@ -20,7 +20,6 @@ class CreatePodStepThreeScreenView extends GetView<CreatePodScreenController> {
   const CreatePodStepThreeScreenView({super.key});
   @override
   Widget build(BuildContext context) {
-    final args = Get.arguments;
     final reviewFields = [
       {'label': 'Title:', 'value': controller.challengeTitleController.text.trim()},
       {'label': 'Duration:', 'value': controller.durationController.text.trim()},
@@ -274,7 +273,7 @@ class CreatePodStepThreeScreenView extends GetView<CreatePodScreenController> {
                     onPressed: () {
 
                       final parsedDate = Helpers().convertToIsoUtc(controller.startDateController.text);
-                      print('parsedDate $parsedDate');
+
                       final rules =controller.rulesControllers
                           .map((c) => c.text.trim())
                           .where((text) => text.isNotEmpty)
@@ -295,7 +294,6 @@ class CreatePodStepThreeScreenView extends GetView<CreatePodScreenController> {
                      startDate:parsedDate
                       );
 
-// Pass request to the function
                       controller.createPot(request);
 
                     },

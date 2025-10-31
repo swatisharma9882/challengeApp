@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
-import 'package:sworn_app/app/modules/create_pod_screen/controllers/create_pod_screen_controller.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/generated/l10n.dart';

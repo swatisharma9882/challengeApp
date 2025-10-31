@@ -49,8 +49,6 @@ class _SplashScreenViewState extends State<SplashScreenView>
         String initialRoute;
         bool loggedIn = AppStorage().getIsUserLoggedIn()??false;
         bool questionsDone = AppStorage().getIsQuestionCompleted()??false;
-        print('questionsDone $questionsDone');
-        print('loggedIn $loggedIn');
         if (!loggedIn) {
           initialRoute = Routes.ON_BOARD_SCREEN;
         } else if (!questionsDone) {

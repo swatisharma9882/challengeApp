@@ -7,7 +7,8 @@ import 'package:sworn_app/app/modules/profile_screen/views/profile_screen_view.d
 class BottomNavBarScreenController extends GetxController {
   var selectedIndex = 0.obs;
 
-  final List<dynamic> pages = [HomeScreenView(), ClockInScreenView(), ExploreScreenView(), ProfileScreenView()];
+
+  final pages =[HomeScreenView(), ClockInScreenView(), ExploreScreenView(), ProfileScreenView()];
 
   void changeIndex(int index) {
     selectedIndex.value = index;

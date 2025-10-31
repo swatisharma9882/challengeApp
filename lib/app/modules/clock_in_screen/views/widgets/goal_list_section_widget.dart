@@ -5,7 +5,6 @@ import 'package:sworn_app/app/modules/clock_in_screen/controllers/clock_in_scree
 import 'package:sworn_app/app/modules/clock_in_screen/views/widgets/goal_card_widget.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
-import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/common_icon_text_row.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 

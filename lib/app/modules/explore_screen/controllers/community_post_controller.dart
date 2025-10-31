@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/core/api/result.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/data/model/response_model/community_post_response.dart';
 import 'package:sworn_app/domain/repositories/create_pot_repository.dart';
 import 'package:sworn_app/presentation/widgets/common_snackbar.dart';
@@ -26,6 +27,7 @@ class CommunityPostController extends GetxController {
         SnackBarUtil.showError(result.error.message);
       }
     } catch (e) {
+      AppLogger.instance.e('Error: $e');
       SnackBarUtil.showError('Error: $e');
     } finally {
       isLoading.value = false;

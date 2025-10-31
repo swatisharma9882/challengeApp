@@ -76,10 +76,10 @@ class ApiClient {
         Options? options,
       }) async {
     try {
-      print('path $path');
-      print('data $data');
-      print('queryParameters $queryParameters');
-      print('options $options');
+      AppLogger.instance.e('path $path');
+      AppLogger.instance.e('data $data');
+      AppLogger.instance.e('queryParameters $queryParameters');
+      AppLogger.instance.e('options $options');
       final response = await _dio.post(
         path,
         data: data,
@@ -87,14 +87,14 @@ class ApiClient {
         options: options,
 
       );
-      print('response $response');
+      AppLogger.instance.e('response $response');
       return _processResponse<T>(response, fromJson);
     } on DioException catch (dioErr) {
-      print('dioErr $dioErr');
+      AppLogger.instance.e('dioErr $dioErr');
       return ApiFailure<T>(_handleDioError(dioErr));
 
     } catch (e) {
-      print('Err $e');
+      AppLogger.instance.e('Err $e');
       return ApiFailure<T>(ApiException(message: e.toString()));
     }
   }
@@ -144,11 +144,11 @@ class ApiClient {
       }) async {
     try {
 
-      print('path $path');
-      print('additionalData $additionalData');
-      print('files $files');
+      AppLogger.instance.e('path $path');
+      AppLogger.instance.e('additionalData $additionalData');
+      AppLogger.instance.e('files $files');
 
-      print('options $options');
+      AppLogger.instance.e('options $options');
       final formMap = <String, dynamic>{};
 
       if (files != null) {
@@ -170,7 +170,7 @@ class ApiClient {
       final formData = FormData.fromMap(formMap);
 
       final response = await _dio.post(path, data: formData, options: options);
-      AppLogger.instance.t('test ${response.data}');
+      AppLogger.instance.e('test ${response.data}');
       return _processResponse<T>(response, fromJson);
     } on DioException catch (dioErr) {
       return ApiFailure<T>(_handleDioError(dioErr));

@@ -11,6 +11,8 @@ class CreatePodScreenController extends GetxController with ValidationMixin,Crea
   void onInit() {
     super.onInit();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      createFirstStepClearFields();
+      createSecondStepClearFields();
       getPotCategories();
       initRules();
     });

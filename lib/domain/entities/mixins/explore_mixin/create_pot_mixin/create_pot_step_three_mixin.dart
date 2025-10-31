@@ -13,6 +13,7 @@ import 'package:sworn_app/presentation/widgets/common_snackbar.dart';
 
 mixin CreatePotStepThreeMixin {
   RxList<TextEditingController> rulesControllers = <TextEditingController>[].obs;
+  final controller=Get.find<ChallengePotScreenController>();
   var isChecked = false.obs;
 
   final createPotRepo = Get.find<CreatePotRepository>();
@@ -37,15 +38,13 @@ mixin CreatePotStepThreeMixin {
         return;
       }
 
-      print("All rules: $request");
 
       var result = await createPotRepo.createChallengePot(request);
 
       if (result is ApiSuccess<SuccessResponseModel>) {
         SnackBarUtil.showSuccess(result.data.message ?? '');
-        Get.back(result: true);
-        // Get.delete<ChallengePotScreenController>();
-        // Get.offNamed(Routes.CHALLENGE_POT_SCREEN);
+        controller.activeChallengePotController.getActivePot();
+        Get.until((_)=>Get.currentRoute==Routes.BOTTOM_NAV_BAR_SCREEN);
       } else if (result is ApiFailure<SuccessResponseModel>) {
         SnackBarUtil.showError(result.error.message);
       }
@@ -88,5 +87,12 @@ mixin CreatePotStepThreeMixin {
   Future<void> pickPhoto() async {
     final XFile? photo = await picker.pickImage(source: ImageSource.gallery);
     if (photo != null) selectedMedia.value = File(photo.path);
+  }
+
+
+  void createThreeStepClearFields() {
+    rulesControllers.value=[];
+    selectedMedia.value=null;
+
   }
 }

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:sworn_app/app/services/google_signin_service.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/common_loader.dart';
 import 'package:sworn_app/presentation/widgets/custom_text_field.dart';
@@ -106,10 +107,9 @@ class SignUpScreenView extends GetView<SignUpScreenController> {
                             onTap: ()async{
                               final user = await GoogleSignInService.signInWithGoogle();
                               if (user != null) {
-                                print('Signed in: ${user.displayName} | ${user.email}');
                                 controller.submitSignup('GOOGLE', googleUser: user);
                               } else {
-                                print('Sign in canceled');
+                                AppLogger.instance.e('Sign in canceled');
 
                               }
                             },

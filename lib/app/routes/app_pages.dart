@@ -93,9 +93,9 @@ class AppPages {
       binding: ProfileScreenBinding(),
     ),
     GetPage(
-      name: _Paths.CREATE_POD_SCREEN,
-      page: () => const CreatePodStepOneScreenView(),
-      binding: CreatePodScreenBinding(),
+      name: _Paths.CREATE_POT_SCREEN,
+      page: () => const CreatePotStepOneScreenView(),
+      binding: CreatePotScreenBinding(),
     ),
     GetPage(
       name: _Paths.CHALLENGE_POT_SCREEN,

@@ -17,7 +17,6 @@ class LeaderBoardsWidget extends GetView<ExploreScreenController> {
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {
-            print('hjj$index');
             Get.to(() => LeaderBoardInnerWidget(leaderboardUsers: controller.leaderboardUsers[index]));
           },
           child: LeaderBoardChallengeWidget(leaderboardUsers: controller.leaderboardUsers[index]),

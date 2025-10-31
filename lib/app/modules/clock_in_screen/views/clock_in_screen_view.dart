@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/clock_in_screen/views/widgets/goal_list_section_widget.dart';
 import 'package:sworn_app/app/modules/clock_in_screen/views/widgets/no_phone_hour_challenge_widget.dart';
 import 'package:sworn_app/core/themes/colors.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/common_layout.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
@@ -11,13 +12,23 @@ import 'package:sworn_app/presentation/widgets/size_config.dart';
 import '../controllers/clock_in_screen_controller.dart';
 
 class ClockInScreenView extends GetView<ClockInScreenController> {
-  const ClockInScreenView({super.key});
+  final bool? isFromCheckIn;
+  final String? title;
+  final String? potId;
+  const ClockInScreenView({super.key, this.isFromCheckIn, this.title,this.potId});
   @override
   Widget build(BuildContext context) {
+    final args = Get.arguments;
+
+    final bool fromCheckIn = isFromCheckIn ?? args?['isFromCheckIn'] ?? true;
+    final String? titleText = title ?? args?['title'];
+    final String? id = potId ?? args?['potId'];
+    AppLogger.instance.e(id);
+
     return CommonLayout(
       headerTitle: S.of(context).dailyCheckin,
       boldWords: [S.of(context).checkin],
-        showBackButton:false,
+      showBackButton: fromCheckIn ? false : true,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(20)),
         child: Column(
@@ -33,9 +44,9 @@ class ClockInScreenView extends GetView<ClockInScreenController> {
             ),
 
             SizedBox(height: SizeConfig.getHeight(18)),
-            GoalListSectionWidget(title: 'Select Goal to Update'),
-            SizedBox(height: SizeConfig.getHeight(25)),
-            NoPhoneHourChallengeWidget(),
+            fromCheckIn ? GoalListSectionWidget(title: 'Select Goal to Update') : SizedBox.shrink(),
+            fromCheckIn ? SizedBox(height: SizeConfig.getHeight(25)) : SizedBox.shrink(),
+            NoPhoneHourChallengeWidget(title: titleText,potId:id),
           ],
         ),
       ),

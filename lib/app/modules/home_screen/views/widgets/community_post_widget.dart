@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/explore_screen/controllers/community_post_controller.dart';
-import 'package:sworn_app/app/modules/explore_screen/controllers/explore_screen_controller.dart';
 import 'package:sworn_app/app/modules/home_screen/views/widgets/feed_post_card.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 

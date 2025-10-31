@@ -1,6 +1,7 @@
 import 'package:sworn_app/core/api/api_client.dart';
 import 'package:sworn_app/core/api/api_constants.dart';
 import 'package:sworn_app/core/api/result.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/data/datasources/shared_preferences.dart';
 import 'package:sworn_app/data/model/request_model/add_answer_request.dart';
 import 'package:sworn_app/data/model/request_model/resend_otp_request.dart';
@@ -48,7 +49,7 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     if (result is ApiSuccess<VerifyOtpResponse>) {
-      print('Result $result');
+      AppLogger.instance.e('Result $result');
       await AppStorage().saveToken(result.data.data?.token ?? '');
       await AppStorage().saveIsQuestionCompleted(false);
     }
@@ -65,7 +66,7 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     if (result is ApiSuccess<ResendOtpResponse>) {
-      print('Result ${result.data}');
+      AppLogger.instance.e('Result ${result.data}');
     }
 
     return result;
@@ -82,7 +83,7 @@ class AuthRepositoryImpl implements AuthRepository {
     if (result is ApiSuccess<AddAnswerResponse>) {
       await AppStorage().saveIsQuestionCompleted(result.data.data?.isQuestionsCompleted ?? false);
       await AppStorage().saveIsUserLoggedIn(result.data.data?.isEmailVerified ?? false);
-      print('Result ${result.data}');
+      AppLogger.instance.e('Result ${result.data}');
     }
 
     return result;
@@ -97,7 +98,7 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     if (result is ApiSuccess<VerifyOtpResponse>) {
-      print('Result $result');
+      AppLogger.instance.e('Result $result');
       await AppStorage().saveToken(result.data.data?.token ?? '');
     }
 

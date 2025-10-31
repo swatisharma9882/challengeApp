@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:sworn_app/core/themes/colors.dart';
-import 'package:sworn_app/core/themes/text_styles.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 
 class GradientButton extends StatelessWidget {

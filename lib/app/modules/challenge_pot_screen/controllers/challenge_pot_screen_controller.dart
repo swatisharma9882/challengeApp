@@ -3,9 +3,15 @@ import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/controllers/active_challenge_pot_controller.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/controllers/available_challenge_pot_controller.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/controllers/completed_challenge_pot_controller.dart';
-import 'package:sworn_app/domain/entities/mixins/explore_mixin/challenge_pot_mixin.dart';
 
-class ChallengePotScreenController extends GetxController with ChallengePotsMixin {
+class ChallengePotScreenController extends GetxController {
+  var challengePodSelectedIndex = 0.obs;
+
+  final List<Map<String, String>> challengePodTabs = [
+    {'title': 'Active'},
+    {'title': 'Available'},
+    {'title': 'Completed'},
+  ];
 
   final ActiveChallengePotController activeChallengePotController = Get.find();
   final AvailableChallengePotController availableChallengePotController = Get.find();
@@ -26,10 +32,4 @@ class ChallengePotScreenController extends GetxController with ChallengePotsMixi
     activeChallengePotController.getActivePot();
     super.onReady();
   }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
 }

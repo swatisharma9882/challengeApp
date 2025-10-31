@@ -8,8 +8,12 @@ import 'package:sworn_app/app/modules/profile_screen/controllers/profile_screen_
 import 'package:sworn_app/core/api/api_client.dart';
 import 'package:sworn_app/data/repositories_impl/auth_repository_impl.dart';
 import 'package:sworn_app/data/repositories_impl/create_pot_repository_impl.dart';
+import 'package:sworn_app/data/repositories_impl/daily_check_in_repository_impl.dart';
+import 'package:sworn_app/data/repositories_impl/join_pot_repository_impl.dart';
 import 'package:sworn_app/domain/repositories/auth_repository.dart';
 import 'package:sworn_app/domain/repositories/create_pot_repository.dart';
+import 'package:sworn_app/domain/repositories/daily_check_in_repository.dart';
+import 'package:sworn_app/domain/repositories/join_pot_repository.dart';
 
 class DependencyInjection {
   static void init() {
@@ -21,6 +25,13 @@ class DependencyInjection {
 
     ///CreatePot  repo
     Get.lazyPut<CreatePotRepository>(() => CreatePotRepositoryImpl(client: Get.find<ApiClient>()), fenix: true);
+
+    ///checkIn  repo
+    Get.lazyPut<DailyCheckInRepository>(() => DailyCheckInRepositoryImpl(client: Get.find<ApiClient>()), fenix: true);
+
+    ///joinPot  repo
+    Get.lazyPut<JoinPotRepository>(() => JoinPotRepositoryImpl(client: Get.find<ApiClient>()), fenix: true);
+
 
     ///Home controller
     Get.lazyPut<HomeScreenController>(() => HomeScreenController(), fenix: true);

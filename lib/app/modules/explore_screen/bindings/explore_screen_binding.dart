@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:sworn_app/app/modules/explore_screen/controllers/community_post_controller.dart';
 
 import '../controllers/explore_screen_controller.dart';
 

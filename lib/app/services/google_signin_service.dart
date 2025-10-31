@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sworn_app/core/api/api_constants.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
 
 class GoogleSignInService {
   static final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -22,7 +23,7 @@ class GoogleSignInService {
 
       return userCredential.user;
     } catch (e) {
-      print('Google Sign-In Error: $e');
+      AppLogger.instance.e('Google Sign-In Error: $e');
       return null;
     }
   }

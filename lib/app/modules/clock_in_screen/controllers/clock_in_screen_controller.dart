@@ -1,8 +1,15 @@
 import 'dart:io';
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sworn_app/core/api/result.dart';
 import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/core/utils/app_logger.dart';
+import 'package:sworn_app/data/model/request_model/daily_check_in_request.dart';
+import 'package:sworn_app/data/model/response_model/success_response_model.dart';
+import 'package:sworn_app/domain/repositories/daily_check_in_repository.dart';
+import 'package:sworn_app/presentation/widgets/common_snackbar.dart';
 
 class ClockInScreenController extends GetxController {
 
@@ -51,6 +58,10 @@ class ClockInScreenController extends GetxController {
     },
   ];
 
+  final TextEditingController checkInTextController=TextEditingController();
+  final dailyCheckInRepo = Get.find<DailyCheckInRepository>();
+  final RxBool isLoading = false.obs;
+
 
   final ImagePicker picker = ImagePicker();
   final Rx<File?> selectedMedia = Rx<File?>(null);
@@ -66,24 +77,37 @@ class ClockInScreenController extends GetxController {
   }
 
 
+  void onTabSelected(int index) {
+    selectedIndex.value = index;
+    selectedMedia.value = null;
+    checkInTextController.clear();
 
-
-
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
+  Future<void> checkIn(DailyCheckInRequest request) async {
+    if (isLoading.value) return;
+
+    try {
+      isLoading.value = true;
+
+      var result = await dailyCheckInRepo.checkIn(request);
+
+      if (result is ApiSuccess<SuccessResponseModel>) {
+        SnackBarUtil.showSuccess(result.data.message ?? '');
+        // Get.back(result: true);
+        // Get.delete<ChallengePotScreenController>();
+        // Get.offNamed(Routes.CHALLENGE_POT_SCREEN);
+      } else if (result is ApiFailure<SuccessResponseModel>) {
+        AppLogger.instance.e(result.error.message);
+        SnackBarUtil.showError(result.error.message);
+      }
+    } catch (e) {
+      SnackBarUtil.showError('Error: $e');
+    } finally {
+      isLoading.value = false;
+    }
   }
 
-  @override
-  void onClose() {
-    super.onClose();
-  }
 
-  void increment() => count.value++;
+
 }

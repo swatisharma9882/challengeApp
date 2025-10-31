@@ -70,6 +70,42 @@ class AppColors {
     colors: [Colors.black38, Colors.black87, Colors.black],
     stops: [0.0, 0.7, 0.9],
   );
+
+
+  static List<Map<String, dynamic>> gradientConfigs = [
+    {
+      'gradient': [
+        Color(0xFFFFFFFF).withValues(alpha: 0.15),
+        Color(0xff76FF68).withValues(alpha: 0.15)
+      ],
+      'categoryBg': Color(0xFFCDFFC8),
+      'categoryText': Color(0xFF00B834),
+    },
+    {
+      'gradient': [
+        Color(0xFFFFFFFF).withValues(alpha: 0.15),
+        Color(0xFF3F00ED).withValues(alpha: 0.15)
+      ],
+      'categoryBg': Color(0xFFC7DCFF),
+      'categoryText': Color(0xFF004DFF),
+    },
+    {
+      'gradient': [
+        Color(0xFFFFFFFF).withValues(alpha: 0.15),
+        Color(0xFFFF1F87).withValues(alpha: 0.15)
+      ],
+      'categoryBg': Color(0xFFFFD9EA),
+      'categoryText': Color(0xFFFF0479),
+    },
+    {
+      'gradient': [
+        Color(0xFFFFFFFF).withValues(alpha: 0.15),
+        Color(0xFFBF00FF).withValues(alpha: 0.15)
+      ],
+      'categoryBg': Color(0xFFE9D7FF),
+      'categoryText': Color(0xFF8A38F5),
+    },
+  ];
 }
 
 

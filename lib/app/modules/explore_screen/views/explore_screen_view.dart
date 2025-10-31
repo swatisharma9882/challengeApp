@@ -24,111 +24,110 @@ class ExploreScreenView extends GetView<ExploreScreenController> {
     return Stack(
       children: [
         CommonLayout(
-        headerTitle: S.of(context).explore,
-        boldWords: [S.of(context).explore],
-        showBackButton: false,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(10)),
-          child: Column(
-            children: [
-              SizedBox(height: SizeConfig.getHeight(20)),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(15)),
-                height: SizeConfig.getHeight(81),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: AppColors.yellowLight),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
+          headerTitle: S.of(context).explore,
+          boldWords: [S.of(context).explore],
+          showBackButton: false,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(10)),
+            child: Column(
+              children: [
+                SizedBox(height: SizeConfig.getHeight(20)),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(15)),
+                  height: SizeConfig.getHeight(81),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: AppColors.yellowLight),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            S.of(context).challengePots,
+                            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textBlack),
+                          ),
+                          Text(
+                            S.of(context).putMoneyOnYourGoalsAndWinBig,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelSmall?.copyWith(color: AppColors.textBlack, fontSize: 10),
+                          ),
+                        ],
+                      ),
+                      CustomElevatedButton(
+                        height: SizeConfig.getHeight(35),
+                        text: S.of(context).explorePots,
+                        textStyle: Theme.of(context).textTheme.bodySmall,
+                        onPressed: () {
+                          Get.toNamed(Routes.CHALLENGE_POT_SCREEN);
+                        },
+                        color: AppColors.blackLight,
+                        borderRadius: 30,
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: SizeConfig.getHeight(20)),
+                CustomTabSelector(
+                  selectedIndex: controller.selectedIndex,
+                  tabs: controller.tabs,
+                  verticalPadding: SizeConfig.getHeight(8),
+                  horizontalPadding: SizeConfig.getWidth(16),
+                  showIcon: false,
+                ),
+
+                SizedBox(height: SizeConfig.getHeight(20)),
+                Obx(() {
+                  if (controller.selectedIndex.value != 1) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          S.of(context).challengePots,
-                          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.textBlack),
+                          controller.selectedIndex.value == 0
+                              ? S.of(context).communityChallenges
+                              : S.of(context).categoryLeaderboards,
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                         ),
-                        Text(
-                          S.of(context).putMoneyOnYourGoalsAndWinBig,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.labelSmall?.copyWith(color: AppColors.textBlack, fontSize: 10),
-                        ),
+                        if (controller.selectedIndex.value == 0) SvgPicture.asset(AppImages.filterIcon),
                       ],
-                    ),
-                    CustomElevatedButton(
-                      height: SizeConfig.getHeight(35),
-                      text: S.of(context).explorePots,
-                      textStyle: Theme.of(context).textTheme.bodySmall,
-                      onPressed: () {
-                        Get.toNamed(Routes.CHALLENGE_POT_SCREEN);
-                      },
-                      color: AppColors.blackLight,
-                      borderRadius: 30,
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: SizeConfig.getHeight(20)),
-              CustomTabSelector(
-                selectedIndex: controller.selectedIndex,
-                tabs: controller.tabs,
-                verticalPadding: SizeConfig.getHeight(8),
-                horizontalPadding: SizeConfig.getWidth(16),
-                showIcon: false,
-              ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                }),
 
-              SizedBox(height: SizeConfig.getHeight(20)),
-              Obx(() {
-                if (controller.selectedIndex.value != 1) {
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        controller.selectedIndex.value == 0
-                            ? S.of(context).communityChallenges
-                            : S.of(context).categoryLeaderboards,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-                      ),
-                      if (controller.selectedIndex.value == 0) SvgPicture.asset(AppImages.filterIcon),
-                    ],
-                  );
-                }
-                return const SizedBox.shrink();
-              }),
+                SizedBox(height: SizeConfig.getHeight(20)),
 
-              SizedBox(height: SizeConfig.getHeight(20)),
+                Obx(() {
+                  switch (controller.selectedIndex.value) {
+                    case 0:
+                      return ChallengesWidgets();
 
-              Obx(() {
-                switch (controller.selectedIndex.value) {
-                  case 0:
-                    return ChallengesWidgets();
+                    case 1:
+                      return CommunityPostWidget();
 
-                  case 1:
-                    return CommunityPostWidget();
+                    case 2:
+                      return LeaderBoardsWidget();
 
-                  case 2:
-                    return LeaderBoardsWidget();
-
-                  default:
-                    return const SizedBox.shrink();
-                }
-              }),
-              SizedBox(height: SizeConfig.getHeight(20)),
-            ],
+                    default:
+                      return const SizedBox.shrink();
+                  }
+                }),
+                SizedBox(height: SizeConfig.getHeight(20)),
+              ],
+            ),
           ),
         ),
-      ),
         Obx(
-              () =>
-          controller.challengeListController.isLoading.value
+          () => controller.challengeListController.isLoading.value
               ? Container(
-            color: Colors.black38,
-            child: Center(child: CustomLoader()),
-          )
+                  color: Colors.black38,
+                  child: Center(child: CustomLoader()),
+                )
               : SizedBox.shrink(),
         ),
-      ]
+      ],
     );
   }
 }

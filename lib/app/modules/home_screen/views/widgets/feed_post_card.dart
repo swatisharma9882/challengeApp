@@ -23,9 +23,17 @@ class FeedPostCard extends StatelessWidget {
             Container(
               width: SizeConfig.getWidth(50),
               height: SizeConfig.getHeight(50),
-              decoration: const BoxDecoration(shape: BoxShape.circle),
-              child: Image.asset(AppImages.userImage, fit: BoxFit.contain),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(25),
+                image: DecorationImage(
+                  image: NetworkImage(communityPost.userId?.profilePhoto ?? ''),
+                  fit: BoxFit.cover,
+                ),
+              ),
             ),
+
+
             SizedBox(width: SizeConfig.getWidth(12)),
 
             Expanded(

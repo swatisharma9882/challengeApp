@@ -119,8 +119,8 @@ class PotId {
   final String? image;
   final String? startDate;
   final String? status;
-  final int? totalParticipents;
-  final int? totalPot;
+  final num? totalParticipants;
+  final num? totalPot;
 
   PotId({
     this.id,
@@ -129,7 +129,7 @@ class PotId {
     this.image,
     this.startDate,
     this.status,
-    this.totalParticipents,
+    this.totalParticipants,
     this.totalPot,
   });
 
@@ -141,8 +141,8 @@ class PotId {
       image: json['image'] as String?,
       startDate: json['StartDate'] as String?,
       status: json['status'] as String?,
-      totalParticipents: json['totalparticipents'] as int?,
-      totalPot: json['totalPot'] as int?,
+      totalParticipants: json['totalparticipents'],
+      totalPot: json['totalPot'],
     );
   }
 
@@ -153,7 +153,7 @@ class PotId {
     'image': image,
     'StartDate': startDate,
     'status': status,
-    'totalparticipents': totalParticipents,
+    'totalparticipents': totalParticipants,
     'totalPot': totalPot,
   };
 }
@@ -161,21 +161,24 @@ class PotId {
 class UserId {
   final String? id;
   final String? name;
+  final String? profilePhoto;
 
   UserId({
     this.id,
     this.name,
+    this.profilePhoto,
   });
 
   factory UserId.fromJson(Map<String, dynamic> json) {
     return UserId(
       id: json['_id'] as String?,
       name: json['name'] as String?,
-    );
+      profilePhoto: json['profilePhoto']  );
   }
 
   Map<String, dynamic> toJson() => {
     '_id': id,
     'name': name,
+    'profilePhoto': profilePhoto,
   };
 }

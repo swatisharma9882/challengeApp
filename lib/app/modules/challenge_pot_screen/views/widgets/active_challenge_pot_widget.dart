@@ -5,11 +5,10 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/controllers/active_challenge_pot_controller.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/views/widgets/pot_detail_screen.dart';
+import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
-import 'package:sworn_app/core/utils/app_logger.dart';
-import 'package:sworn_app/data/datasources/shared_preferences.dart';
-import 'package:sworn_app/presentation/widgets/common_loader.dart';
+import 'package:sworn_app/presentation/widgets/common_snackbar.dart';
 import 'package:sworn_app/presentation/widgets/custom_elevated_button.dart';
 import 'package:sworn_app/presentation/widgets/gradient_button.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
@@ -30,7 +29,9 @@ class ActiveChallengePotWidget extends GetView<ActiveChallengePotController> {
         separatorBuilder: (_, __) => SizedBox(height: SizeConfig.getHeight(30)),
         itemBuilder: (context, index) {
           final challenge = controller.activeChallenges[index];
-          final List<Color> colors = challenge.gradient ?? [Colors.grey, Colors.grey];
+          final List<Color> colors =
+              challenge.gradient ??
+              [Color(0xFFFFFFFF).withValues(alpha: 0.15), Color(0xFFBF00FF).withValues(alpha: 0.15)];
           final Color categoryBg = challenge.categoryBg ?? Colors.black;
           final Color categoryText = challenge.categoryText ?? Colors.white;
 
@@ -184,8 +185,21 @@ class ActiveChallengePotWidget extends GetView<ActiveChallengePotController> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CustomElevatedButton(
-                        onPressed: () {
-                          Get.to(PotDetailScreen());
+                        onPressed: () async {
+                          await controller.getPotDetail(challenge.potId?.id ?? '');
+
+                          if (controller.potData.value != null) {
+                            Get.to(
+                              () => PotDetailScreen(
+                                potData: controller.potData.value!,
+                                categoryText: categoryText,
+                                categoryBg: categoryBg,
+                                gradient: colors,
+                              ),
+                            );
+                          } else {
+                            SnackBarUtil.showError("Unable to load pot details");
+                          }
                         },
                         text: 'View Detail',
                         isOutlined: true,
@@ -199,7 +213,16 @@ class ActiveChallengePotWidget extends GetView<ActiveChallengePotController> {
                         height: SizeConfig.getHeight(45),
                         width: SizeConfig.getWidth(185),
                         text: 'Check-in Today',
-                        onPressed: () {},
+                        onPressed: () {
+                          Get.toNamed(
+                            Routes.CLOCK_IN_SCREEN,
+                            arguments: {
+                              'isFromCheckIn': false,
+                              'title': challenge.potId?.title,
+                              'potId': challenge.potId?.id,
+                            },
+                          );
+                        },
                         borderRadius: 8,
                       ),
                     ],

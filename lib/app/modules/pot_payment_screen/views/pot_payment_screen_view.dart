@@ -7,9 +7,9 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sworn_app/app/modules/create_pod_screen/views/widgets/payout_structure_widget.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
+import 'package:sworn_app/data/model/response_model/pod_detail_response.dart';
 import 'package:sworn_app/presentation/widgets/common_layout.dart';
 import 'package:sworn_app/presentation/widgets/gradient_button.dart';
-import 'package:sworn_app/presentation/widgets/gradient_progress_indicator_widget.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 
 import '../controllers/pot_payment_screen_controller.dart';
@@ -18,6 +18,21 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
   const PotPaymentScreenView({super.key});
   @override
   Widget build(BuildContext context) {
+    final args = Get.arguments;
+
+    final PotData podData = args['potData'];
+    final Color categoryBg = args['categoryBg'];
+    final Color categoryText = args['categoryText'];
+    final List<Color> gradient = args['gradient'];
+
+    final num amount = podData.amount ?? 0.0;
+    final double processingFeePercent = 2.95;
+    final double processingFee = (amount * processingFeePercent) / 100;
+    final double total = amount + processingFee;
+
+    final String estPot = (podData.totalParticipants??0 * amount).toString();
+
+
     return CommonLayout(
       headerTitle: 'Join Challenge Pot',
       boldWords: ['Pot'],
@@ -39,7 +54,7 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFFFFFFFF).withValues(alpha: 0.15), Color(0xFFBF00FF).withValues(alpha: 0.15)],
+                  colors: gradient,
                   stops: const [0.4, 0.8],
                 ),
               ),
@@ -53,42 +68,42 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                           topLeft: Radius.circular(12),
                           topRight: Radius.circular(16),
                         ),
-                        // child: CachedNetworkImage(
-                        //   imageUrl: availablePotItem.image,
-                        //   height: SizeConfig.getHeight(210),
-                        //   width: double.infinity,
-                        //   fit: BoxFit.cover,
-                        //   placeholder: (context, url) => Shimmer(
-                        //     duration: const Duration(seconds: 3),
-                        //     interval: const Duration(seconds: 5),
-                        //     color: AppColors.white,
-                        //     colorOpacity: 0.2,
-                        //     enabled: true,
-                        //     direction: const ShimmerDirection.fromLTRB(),
-                        //     child: Container(
-                        //       height: SizeConfig.getHeight(210),
-                        //       width: double.infinity,
-                        //       color: AppColors.grey,
-                        //     ),
-                        //   ),
-                        //
-                        //   errorWidget: (context, url, error) => Container(
-                        //     height: SizeConfig.getHeight(210),
-                        //     width: double.infinity,
-                        //     color: AppColors.grey,
-                        //     alignment: Alignment.center,
-                        //     child: const Icon(Icons.error, color: Colors.white, size: 40),
-                        //   ),
-                        //
-                        //   imageBuilder: (context, imageProvider) => Container(
-                        //     height: SizeConfig.getHeight(210),
-                        //     width: double.infinity,
-                        //     decoration: BoxDecoration(
-                        //       image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
-                        //     ),
-                        //   ),
-                        // ),
-                        child: Image.asset(AppImages.postImage),
+                        child: CachedNetworkImage(
+                          imageUrl: podData.image??'',
+                          height: SizeConfig.getHeight(230),
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Shimmer(
+                            duration: const Duration(seconds: 3),
+                            interval: const Duration(seconds: 5),
+                            color: AppColors.white,
+                            colorOpacity: 0.2,
+                            enabled: true,
+                            direction: const ShimmerDirection.fromLTRB(),
+                            child: Container(
+                              height: SizeConfig.getHeight(210),
+                              width: double.infinity,
+                              color: AppColors.grey,
+                            ),
+                          ),
+
+                          errorWidget: (context, url, error) => Container(
+                            height: SizeConfig.getHeight(210),
+                            width: double.infinity,
+                            color: AppColors.grey,
+                            alignment: Alignment.center,
+                            child: const Icon(Icons.error, color: Colors.white, size: 40),
+                          ),
+
+                          imageBuilder: (context, imageProvider) => Container(
+                            height: SizeConfig.getHeight(210),
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                            ),
+                          ),
+                        ),
+
                       ),
                       Positioned(
                         top: SizeConfig.getHeight(12),
@@ -111,13 +126,10 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                           alignment: Alignment.center,
                           height: SizeConfig.getHeight(30),
                           padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(15)),
-                          decoration: BoxDecoration(
-                            color: Colors.deepPurpleAccent,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
+                          decoration: BoxDecoration(color: categoryBg, borderRadius: BorderRadius.circular(20)),
                           child: Text(
-                            'FITNESS',
-                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white),
+                            podData.challengeCategory?.content ?? 'N/A',
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: categoryText),
                           ),
                         ),
                       ),
@@ -129,7 +141,7 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'yuhij',
+                          podData.title??'N/A',
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                         ),
                         SvgPicture.asset(AppImages.shareIcon),
@@ -139,7 +151,7 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 5),
                     child: Text(
-                      'gjj',
+                      podData.description??'N/A',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(color: const Color(0xffBEBEBE)),
                     ),
                   ),
@@ -160,7 +172,7 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: '\$789\n',
+                                    text: '\$$amount\n',
                                     style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                   TextSpan(text: 'Buy in', style: Theme.of(context).textTheme.bodySmall),
@@ -177,7 +189,7 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: '15\n',
+                                    text: '${podData.totalParticipants??'N/A'}\n',
                                     style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                   TextSpan(text: 'Participants', style: Theme.of(context).textTheme.bodySmall),
@@ -197,7 +209,7 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: '\$3555\n',
+                                    text: '\$$estPot\n',
                                     style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                   TextSpan(text: 'Est. Pot', style: Theme.of(context).textTheme.bodySmall),
@@ -234,7 +246,7 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                           ),
                           SizedBox(height: SizeConfig.getHeight(10)),
                           Text(
-                            'Performance Based',
+                            podData.payout?.toUpperCase()??'N/A',
                             style: Theme.of(
                               context,
                             ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, color: AppColors.white),
@@ -324,18 +336,18 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Buy-in Amount', style: Theme.of(context).textTheme.bodySmall),
-                  Text('\$30', style: Theme.of(context).textTheme.bodySmall),
+                  Text('\$$amount', style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
             ),
             SizedBox(height: SizeConfig.getHeight(10)),
             Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 30.0),
+              padding: const EdgeInsets.symmetric(horizontal: 30.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Processing Fee (2.9%)', style: Theme.of(context).textTheme.bodySmall),
-                  Text('\$0.87', style: Theme.of(context).textTheme.bodySmall),
+                  Text('\$${processingFee.toStringAsFixed(2)}', style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
             ),
@@ -346,7 +358,11 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Total', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
-                  Text('\$30.87', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+                  Text(total.toStringAsFixed(2),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -406,7 +422,11 @@ class PotPaymentScreenView extends GetView<PotPaymentScreenController> {
             SizedBox(height: SizeConfig.getHeight(20)),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: GradientButton(height: SizeConfig.getHeight(50), onPressed: () {}, text: 'Pay 30.87 & Join Challenge'),
+              child: GradientButton(
+                height: SizeConfig.getHeight(50),
+                onPressed: () {},
+                text: 'Pay ${total.toStringAsFixed(2)} & Join Challenge',
+              ),
             ),
             SizedBox(height: SizeConfig.getHeight(20)),
           ],

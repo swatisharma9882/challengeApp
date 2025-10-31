@@ -1,20 +1,17 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:sworn_app/core/utils/app_logger.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/presentation/widgets/common_loader.dart';
-import 'package:sworn_app/presentation/widgets/common_snackbar.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 import 'package:sworn_app/presentation/widgets/common_layout.dart';
 import 'package:sworn_app/presentation/widgets/gradient_button.dart';
 import 'package:sworn_app/presentation/widgets/custom_text_field.dart';
-import 'package:sworn_app/app/modules/create_pod_screen/views/create_pod_step_2_screen.dart';
 import '../controllers/create_pod_screen_controller.dart';
 
-class CreatePodStepOneScreenView extends GetView<CreatePodScreenController> {
-  const CreatePodStepOneScreenView({super.key});
+class CreatePotStepOneScreenView extends GetView<CreatePodScreenController> {
+  const CreatePotStepOneScreenView({super.key});
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -102,6 +99,7 @@ class CreatePodStepOneScreenView extends GetView<CreatePodScreenController> {
                                   final isSelected = controller.selectedCategoryIndex.value == index;
                                   return GestureDetector(
                                     onTap: () {
+                                      FocusScope.of(context).requestFocus(FocusNode());
                                       controller.selectCategory(index);
                                     },
                                     child: Container(
