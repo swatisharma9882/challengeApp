@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/profile_screen/views/widgets/profile_badges_widget.dart';
 import 'package:sworn_app/app/modules/profile_screen/views/widgets/profile_history_widget.dart';
 import 'package:sworn_app/app/modules/profile_screen/views/widgets/profile_overview_widget.dart';
+import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/generated/l10n.dart';
 import 'package:sworn_app/presentation/widgets/comman_tab_selector.dart';
@@ -23,7 +24,12 @@ class ProfileScreenView extends GetView<ProfileScreenController> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CustomHeader(title: S.of(context).profile,showBackButton:false),
+            CustomHeader(title: S.of(context).profile,showBackButton:true, onBack: () {
+              Get.offAllNamed(
+                Routes.BOTTOM_NAV_BAR_SCREEN,
+                arguments: {'selectedIndex': 0},
+              );
+            }, ),
             SizedBox(height: SizeConfig.getHeight(10)),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(20)),

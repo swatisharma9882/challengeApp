@@ -13,7 +13,7 @@ class CommunityPostController extends GetxController {
   final Rxn<CommunityPostResponseModel> communityPostResponse = Rxn();
   final RxList<CommunityItem> communityItem = RxList();
 
-  Future<void> getPotCategories() async {
+  Future<void> getCommunityPosts() async {
     if (isLoading.value) return;
 
     try {
@@ -37,7 +37,7 @@ class CommunityPostController extends GetxController {
   @override
   void onInit() {
     WidgetsBinding.instance.addPostFrameCallback((v) {
-      getPotCategories();
+      getCommunityPosts();
     });
     super.onInit();
   }

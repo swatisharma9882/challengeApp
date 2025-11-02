@@ -17,13 +17,12 @@ class ChallengePotScreenController extends GetxController {
   final AvailableChallengePotController availableChallengePotController = Get.find();
   final CompletedChallengePotController completedChallengePotController = Get.find();
 
-  final count = 0.obs;
   @override
   void onInit() {
     super.onInit();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      activeChallengePotController.getActivePot();
+      _fetchDataForTab(0);
     });
   }
 
@@ -32,4 +31,47 @@ class ChallengePotScreenController extends GetxController {
     activeChallengePotController.getActivePot();
     super.onReady();
   }
+
+  void onTabChanged(int index) {
+    if (challengePodSelectedIndex.value == index) {
+      _fetchDataForTab(index);
+      return;
+    }
+
+    challengePodSelectedIndex.value = index;
+    _fetchDataForTab(index);
+  }
+
+  void _fetchDataForTab(int index) {
+    switch (index) {
+      case 0:
+        debugPrint("Fetching Active Challenge Pots...");
+        activeChallengePotController.getActivePot();
+        break;
+
+      case 1:
+        debugPrint("Fetching Available Challenge Pots...");
+        availableChallengePotController.getAvailablePots();
+        break;
+
+      case 2:
+        debugPrint("Fetching Completed Challenge Pots...");
+        completedChallengePotController.getCompletedPots();
+        break;
+    }
+  }
+
+  bool get isLoading {
+    switch (challengePodSelectedIndex.value) {
+      case 0:
+        return activeChallengePotController.isLoading.value;
+      case 1:
+        return availableChallengePotController.isLoading.value;
+      case 2:
+        return completedChallengePotController.isLoading.value;
+      default:
+        return false;
+    }
+  }
 }
+

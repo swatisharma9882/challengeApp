@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:sworn_app/app/modules/sign_in_screen/views/widgets/forget_password_widget.dart';
 import 'package:sworn_app/app/modules/sign_up_screen/controllers/sign_up_screen_controller.dart';
+import 'package:sworn_app/app/routes/app_pages.dart';
 import 'package:sworn_app/app/services/google_signin_service.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
@@ -87,7 +88,8 @@ class SignInScreenView extends GetView<SignInScreenController> {
                     controller: controller.passwordController,
                     focusNode: controller.passwordFocusNode,
                     onSubmitted: (val) {
-                      controller.submitSignIn();
+                      Get.offAllNamed(Routes.BOTTOM_NAV_BAR_SCREEN);
+                      // controller.submitSignIn();
                     },
                     validator: controller.validatePassword,
                   ),
@@ -141,7 +143,8 @@ class SignInScreenView extends GetView<SignInScreenController> {
                   ),
                   SizedBox(height: SizeConfig.getHeight(30)),
                   GradientButton(
-                    onPressed: controller.submitSignIn,
+                    onPressed:() {Get.offAllNamed(Routes.BOTTOM_NAV_BAR_SCREEN);},
+                    // onPressed: controller.submitSignIn,
                     text: S.of(context).signIn,
                     height: SizeConfig.getHeight(48),
                   ),

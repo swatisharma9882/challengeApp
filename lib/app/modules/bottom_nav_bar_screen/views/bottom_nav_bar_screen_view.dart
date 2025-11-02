@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:sworn_app/app/modules/clock_in_screen/views/clock_in_screen_view.dart';
+import 'package:sworn_app/app/modules/explore_screen/views/explore_screen_view.dart';
+import 'package:sworn_app/app/modules/home_screen/views/home_screen_view.dart';
+import 'package:sworn_app/app/modules/profile_screen/views/profile_screen_view.dart';
 import 'package:sworn_app/core/themes/colors.dart';
 import 'package:sworn_app/core/themes/images.dart';
 import 'package:sworn_app/generated/l10n.dart';
@@ -8,13 +12,23 @@ import 'package:sworn_app/presentation/widgets/gradient_text.dart';
 import 'package:sworn_app/presentation/widgets/size_config.dart';
 
 import '../controllers/bottom_nav_bar_screen_controller.dart';
-
 class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
   const BottomNavBarScreenView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.black,
+      body: PageView(
+        controller: controller.pageController,
+        onPageChanged: (index) => controller.changeIndex(index, fromPageView: true),
+        children: const [
+          HomeScreenView(),
+          ClockInScreenView(),
+          ExploreScreenView(),
+          ProfileScreenView(),
+        ],
+      ),
       bottomNavigationBar: _buildBottomNav(context),
     );
   }
@@ -109,5 +123,4 @@ class BottomNavBarScreenView extends GetView<BottomNavBarScreenController> {
     }
   }
 }
-
 

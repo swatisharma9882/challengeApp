@@ -26,7 +26,13 @@ class ExploreScreenView extends GetView<ExploreScreenController> {
         CommonLayout(
           headerTitle: S.of(context).explore,
           boldWords: [S.of(context).explore],
-          showBackButton: false,
+          showBackButton: true,
+          onBack: () {
+            Get.offAllNamed(
+              Routes.BOTTOM_NAV_BAR_SCREEN,
+              arguments: {'selectedIndex': 0},
+            );
+          },
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: SizeConfig.getWidth(10)),
             child: Column(
@@ -76,7 +82,9 @@ class ExploreScreenView extends GetView<ExploreScreenController> {
                   verticalPadding: SizeConfig.getHeight(8),
                   horizontalPadding: SizeConfig.getWidth(16),
                   showIcon: false,
+                  onTabSelected: (index) => controller.onTabChanged(index),
                 ),
+
 
                 SizedBox(height: SizeConfig.getHeight(20)),
                 Obx(() {

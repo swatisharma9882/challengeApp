@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:sworn_app/app/modules/bottom_nav_bar_screen/controllers/bottom_nav_bar_screen_controller.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/views/widgets/active_challenge_pot_widget.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/views/widgets/available_challenge_pot_widget.dart';
 import 'package:sworn_app/app/modules/challenge_pot_screen/views/widgets/completed_challenge_pot_widget.dart';
@@ -38,7 +39,10 @@ class ChallengePotScreenView extends GetView<ChallengePotScreenController> {
             RouteManager.navigateToNamed(Routes.CREATE_POT_SCREEN);
           },
           onBack: () {
-            Get.offNamed(Routes.BOTTOM_NAV_BAR_SCREEN);
+            Get.offAllNamed(
+              Routes.BOTTOM_NAV_BAR_SCREEN,
+              arguments: {'selectedIndex': 2},
+            );
           },
 
           child: Column(
@@ -58,7 +62,9 @@ class ChallengePotScreenView extends GetView<ChallengePotScreenController> {
                   verticalPadding: SizeConfig.getHeight(8),
                   horizontalPadding: SizeConfig.getWidth(16),
                   showIcon: false,
+                  onTabSelected: (index) => controller.onTabChanged(index),
                 ),
+
               ),
 
               Padding(
@@ -82,17 +88,15 @@ class ChallengePotScreenView extends GetView<ChallengePotScreenController> {
           ),
         ),
 
-        Obx(
-          () =>
-              controller.activeChallengePotController.isLoading.value ||
-                  controller.availableChallengePotController.isLoading.value ||
-                  controller.completedChallengePotController.isLoading.value
+        Obx(() {
+          return controller.isLoading
               ? Container(
-                  color: Colors.black38,
-                  child: Center(child: CustomLoader()),
-                )
-              : SizedBox.shrink(),
-        ),
+            color: Colors.black38,
+            child: const Center(child: CustomLoader()),
+          )
+              : const SizedBox.shrink();
+        }),
+
       ],
     );
   }
